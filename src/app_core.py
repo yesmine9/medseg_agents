@@ -1,8 +1,10 @@
 """UI-independent helpers for the Streamlit demo (importable and testable without a server or a GPU)."""
 import hashlib
+import math
 import io
 import json
 import os
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -48,11 +50,13 @@ def image_id(img: np.ndarray) -> str:
 
 def run_pipeline(graph, img: np.ndarray, stem: str = "") -> dict:
     """Runs the agent graph and keeps what the UI shows (arrays + JSON-friendly fields)."""
+    t0 = time.perf_counter()
     out = graph.invoke({"image": img, "stem": stem, "attempt": 0, "history": [], "attempts": []})
     return {"stem": stem, "image_id": image_id(img), "status": out["status"], "risk": float(out["risk"]),
+            "zone": out.get("zone"), "features": out["best"]["features"],
             "mask": out["final_mask"], "std": out.get("final_std"), "history": out["history"],
             "measurements": out["measurements"], "report": out["report"],
-            "n_attempts": len(out["attempts"])}
+            "n_attempts": len(out["attempts"]), "seconds": time.perf_counter() - t0}
 
 
 def overlay(img: np.ndarray, mask: np.ndarray, color=(37, 125, 224), alpha=0.45) -> np.ndarray:
@@ -75,17 +79,139 @@ def uncertainty_map(std: np.ndarray | None, vmax: float = 0.3) -> np.ndarray:
     return ((1 - t) * light + t * dark).astype(np.uint8)
 
 
+def review_error(verdict: str | None, comment: str) -> str | None:
+    """Why a review cannot be saved yet (None when it can): a verdict is required, a reject needs a comment."""
+    if verdict not in ("accept", "reject"):
+        return "Choose a verdict first."
+    if verdict == "reject" and not comment.strip():
+        return "A comment is required when the mask is rejected."
+    return None
+
+
 def append_review(result: dict, verdict: str, comment: str, reviewer: str = "",
                   tau: float | None = None, path: Path = REVIEW_LOG) -> dict:
     """Appends one human review to logs/reviews.jsonl (JSON lines, one record per decision)."""
-    if verdict not in ("accept", "reject"):
-        raise ValueError("verdict must be 'accept' or 'reject'")
+    err = review_error(verdict, comment)
+    if err:
+        raise ValueError(err)
     rec = {"timestamp": datetime.now(timezone.utc).isoformat(timespec="seconds"),
            "stem": result.get("stem", ""), "image_id": result["image_id"], "status": result["status"],
-           "critic_risk": round(result["risk"], 4), "tau_risk": tau, "verdict": verdict,
+           "critic_risk": round(result["risk"], 4), "tau_risk": tau, "zone": result.get("zone"), "verdict": verdict,
            "comment": comment.strip(), "reviewer": reviewer.strip()}
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("a", encoding="utf-8") as f:
         f.write(json.dumps(rec) + "\n")
     return rec
+
+
+# ---------------------------------------------------------------- decision explanation (code, no LLM)
+def unc_ratio_at_risk(cfg: dict, risk: float) -> float | None:
+    """unc_ratio value at which the 1-feature logistic critic outputs `risk` (None for other critic models)."""
+    m = cfg.get("logistic")
+    if cfg.get("risk_model") != "logistic" or not m or m["features"] != ["unc_ratio"]:
+        return None
+    z = math.log(risk / (1 - risk))
+    t = m["mean"][0] + m["scale"][0] * (z - m["intercept"]) / m["coef"][0]
+    return max(math.expm1(t) / 10.0, 0.0)
+
+
+def decision_reasons(features: dict, measurements: dict, risk: float, cfg: dict, tau: float) -> list:
+    """Plain sentences explaining the decision, built from the critic signals only."""
+    out = []
+    u, u_tau = features["unc_ratio"], unc_ratio_at_risk(cfg, tau)
+    if u_tau is not None:
+        side = "above" if u >= u_tau else "below"
+        out.append(f"Uncertain pixels (MC std > {cfg['std_thr']}) amount to {u:.2f} times the predicted area, "
+                   f"{side} the {u_tau:.2f} that corresponds to the threshold tau = {tau:.3f}.")
+    else:
+        out.append(f"Uncertainty ratio of the mask: {u:.2f}.")
+    n = features["n_components"]
+    if n == 0:
+        out.append("The model predicted no region at all.")
+    elif n > 1:
+        out.append(f"The mask is split into {n} separate regions; fragmented masks fail more often on validation.")
+    else:
+        out.append("The mask is a single connected region.")
+    if "contour_uncertainty_mean_std" in measurements:
+        out.append(f"Mean MC-Dropout standard deviation along the contour: "
+                   f"{measurements['contour_uncertainty_mean_std']}.")
+    a = features["area_frac"]
+    if a < cfg.get("tiny_area_frac", 0.002):
+        out.append(f"The predicted region is tiny ({100 * a:.2f}% of the image).")
+    else:
+        out.append(f"The predicted region covers {100 * a:.1f}% of the image.")
+    out.append(f"Resulting risk {risk:.3f} -> {'accepted' if risk < tau else 'sent to a human'}.")
+    return out
+
+
+def decide(risk: float, cfg: dict, tau: float | None = None) -> dict:
+    """Decision and zone for a given risk, optionally with another tau_accept (no model re-run)."""
+    from src.agents.critic import zone_of
+    c = {**cfg, "tau_risk": cfg["tau_risk"] if tau is None else tau}
+    if c.get("tau_redo") is not None and c["tau_redo"] <= c["tau_risk"]:
+        c["tau_redo"] = None                            # slider above tau_redo: no separate redo zone
+    zone = zone_of(risk, c)
+    return {"status": "accepted" if zone == "accept" else "needs_human", "zone": zone}
+
+
+def coverage_at(risk, dice, tau: float) -> tuple:
+    """Validation coverage and mean Dice of accepted images at threshold tau."""
+    risk, dice = np.asarray(risk, float), np.asarray(dice, float)
+    acc = risk < tau
+    return float(acc.mean()), float(dice[acc].mean()) if acc.any() else float("nan")
+
+
+# ---------------------------------------------------------------- ground truth (validation examples only)
+def load_gt_mask(mask_path) -> np.ndarray:
+    m = cv2.imread(str(mask_path), cv2.IMREAD_GRAYSCALE)
+    return cv2.resize(m, (SIZE, SIZE), interpolation=cv2.INTER_NEAREST) > 127
+
+
+def contours_overlay(img, pred, gt) -> np.ndarray:
+    out = img.copy()
+    for m, col in ((gt, (0, 184, 148)), (pred, (244, 114, 48))):
+        cnts, _ = cv2.findContours(np.asarray(m, np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+        cv2.drawContours(out, cnts, -1, col, 2)
+    return out
+
+
+# ---------------------------------------------------------------- human corrections (never used to evaluate)
+CORRECTIONS = Path("logs/corrections")
+
+
+def read_mask_png(data: bytes) -> np.ndarray:
+    m = cv2.imdecode(np.frombuffer(data, np.uint8), cv2.IMREAD_GRAYSCALE)
+    if m is None:
+        raise ValueError("unreadable mask file")
+    return cv2.resize(m, (SIZE, SIZE), interpolation=cv2.INTER_NEAREST) > 127
+
+
+def save_correction(result: dict, mask: np.ndarray, reviewer: str, image: np.ndarray | None = None,
+                    root: Path = CORRECTIONS) -> dict:
+    """Stores a human-corrected mask (+ the image only if given, i.e. the user ticked 'save for review')."""
+    root = Path(root)
+    root.mkdir(parents=True, exist_ok=True)
+    ts = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    name = f"{result.get('stem') or result['image_id']}_{ts}"
+    cv2.imwrite(str(root / f"{name}_mask.png"), np.asarray(mask, np.uint8) * 255)
+    img_file = None
+    if image is not None:
+        img_file = f"{name}_image.png"
+        cv2.imwrite(str(root / img_file), cv2.cvtColor(image, cv2.COLOR_RGB2BGR))
+    rec = {"timestamp": ts, "stem": result.get("stem", ""), "image_id": result["image_id"],
+           "critic_risk": round(result["risk"], 4), "zone": result.get("zone"), "reviewer": reviewer.strip(),
+           "mask_file": f"{name}_mask.png", "image_file": img_file,
+           "use": "human-corrected mask for future retraining; never used for evaluation"}
+    with (root / "index.jsonl").open("a", encoding="utf-8") as f:
+        f.write(json.dumps(rec) + "\n")
+    return rec
+
+
+def save_upload(img: np.ndarray, root: Path = Path("logs/uploads")) -> str:
+    """Saves an uploaded image only when the user asked for it ('save for review')."""
+    root = Path(root)
+    root.mkdir(parents=True, exist_ok=True)
+    p = root / f"{image_id(img)}.png"
+    cv2.imwrite(str(p), cv2.cvtColor(img, cv2.COLOR_RGB2BGR))
+    return str(p)

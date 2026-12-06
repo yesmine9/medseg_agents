@@ -70,7 +70,7 @@ def build() -> str:
                      "first; the two-zone rule was added afterwards, with thresholds set on validation.</p>"
                      + v11.get("html", ""))
     parts.append("<h2>Demo app</h2><div class='grid'>" + fig("app_accepted.png", "app accepted")
-                 + fig("app_escalated.png", "app escalated") + "</div></body></html>")
+                 + fig("app_review.png", "app review") + fig("app_redo.png", "app redo") + "</div></body></html>")
     return "\n".join(parts)
 
 

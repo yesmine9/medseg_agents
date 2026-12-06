@@ -103,7 +103,8 @@ def build_graph(segmenter, cfg: dict | None = None, report_engine: str = "templa
 
     def report(s: AgentState):
         r = build_report(s["measurements"], s["risk"], s["status"], report_engine, llm)
-        msg = f"[report] engine={r['engine_used']} ({r['reason']})"
+        msg = f"[report] engine={r['engine_used']}" + (
+            f" (fallback: {r['reason']})" if r["engine_used"] != r["engine_requested"] else "")
         return {"report": r, "history": s["history"] + [msg]}
 
     g = StateGraph(AgentState)
