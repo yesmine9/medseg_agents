@@ -106,6 +106,16 @@ by uncertainty; document it as a known limitation.
 - Small-polyp bias: none harmful for the chosen critic (AUROC small 0.965; false alarms small 29%, medium 20%, large 40%).
 - Retries: base 0.836, tta 0.841, clahe 0.758, critic pick 0.842, oracle 0.865. Loop disabled (max_retries 0).
 
+## FINAL TEST RESULTS (run once on 2026-12-06, `results/test_final.json`, lock `results/test_final.lock`)
+Never re-run `scripts/eval_test.py` (it refuses without --force). 150 images, 23 failures (Dice < 0.7).
+- B1 = B3 = B4 (all): Dice 0.839 [0.809, 0.867], IoU 0.756, HD95 32.2 px. B2: Dice 0.672.
+- B4 accepted only: 93/150 (62% coverage, 38% escalated), Dice 0.913 [0.891, 0.931], IoU 0.852, HD95 19.0 px;
+  escalated images Dice 0.717. Failures caught 19/23, accepted 4/23; good masks escalated 38/127.
+- Critic AUROC 0.843 [0.748, 0.926] (val 0.864). uncertain_ratio 0.849, hand-set 0.833, flip 0.828.
+- Wrongly accepted: ck2bxiswtxuw80838qkisqjwz (0.38, GT covers a larger area), cju2uzabhs6er0993x3aaf87p (0.42),
+  cju3xwpgviwlx0871rwm15q7v (0.59, extra region), cju7ey10f2rvf0871bwbi9x82 (0.66, stalk included).
+- Terciles: escalation small 36%, medium 32%, large 46%; missed failures 2 / 1 / 1.
+
 ## Known open points
 - Checkpoint: `checkpoints/unet_b1.pt` is the Kaggle 120-epoch one (md5 bc5867da83fb0376aefc3b40bd806f25,
   re-measured val Dice 0.8359). On Kaggle it sits in the dataset `hentatiyessmine/unet-b1`, file `unet_b1 .pt`

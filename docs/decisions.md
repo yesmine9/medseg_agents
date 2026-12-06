@@ -18,3 +18,4 @@
 | 2026-12-06 | The Streamlit app never shows the ground truth; validation examples are offered only when `data/` exists locally, otherwise upload only. `?stem=<name>` opens a validation image directly (used for screenshots and the demo video). | Rule 1 and the dataset licence (not redistributed). |
 | 2026-12-06 | MC-Dropout is not re-seeded per request in the app, so the displayed risk can differ by about 0.001 from the cached val run. | Seeding inside the segmenter would change the calibrated val features; the difference is far below the decision margin in practice. |
 | 2026-12-06 | Screenshots taken with headless Chrome driven through the DevTools protocol (scratch helper, not in the repo). | Installing Playwright was not allowed in this environment. |
+| 2026-12-06 | Final test evaluation run ONCE with the frozen config (commit d575ac5, config md5 5ae0cc78..., checkpoint md5 bc5867da...). Results committed as produced, no post-hoc change. | Rule 2. |
