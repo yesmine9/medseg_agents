@@ -35,9 +35,12 @@ def run_attempt(seg, img, strategy, cfg):
     else:
         proba = p_plain
     mask = proba > 0.5
-    std = np.squeeze(np.asarray(seg.segment_mc(np.ascontiguousarray(x), cfg["mc_T"])[-1], dtype=np.float32))
+    mc = seg.segment_mc(np.ascontiguousarray(x), cfg["mc_T"])   # (mask, mean_p, std) ; std is always last
+    std = np.squeeze(np.asarray(mc[-1], dtype=np.float32))
+    mean_p = mc[1] if len(mc) >= 3 and mc[1] is not None else None
+    mean_p = np.squeeze(np.asarray(mean_p, dtype=np.float32)) if mean_p is not None else proba
     flip_dice = dice_bool(p_plain > 0.5, p_h > 0.5)
-    return mask, std, flip_dice
+    return mask, std, flip_dice, mean_p
 
 
 def build_graph(segmenter, cfg: dict | None = None):
@@ -50,15 +53,15 @@ def build_graph(segmenter, cfg: dict | None = None):
         return {"attempt": k, "strategy": strategy, "history": hist}
 
     def segment(s: AgentState):
-        mask, std, flip_dice = run_attempt(segmenter, s["image"], s["strategy"], cfg)
-        return {"mask": mask, "features": critic_features(mask, std, flip_dice, cfg)}
+        mask, std, flip_dice, mean_p = run_attempt(segmenter, s["image"], s["strategy"], cfg)
+        return {"mask": mask, "std": std, "features": critic_features(mask, std, flip_dice, cfg, mean_p)}
 
     def critic(s: AgentState):
         f, k = s["features"], s["attempt"]
         risk = risk_score(f, cfg)
         best = s.get("best")
         if best is None or risk < best["risk"]:
-            best = {"risk": risk, "mask": s["mask"], "attempt": k, "features": f}
+            best = {"risk": risk, "mask": s["mask"], "std": s.get("std"), "attempt": k, "features": f}
         if risk < cfg["tau_risk"]:
             decision = "accept"
         elif k < cfg["max_retries"]:
@@ -68,7 +71,7 @@ def build_graph(segmenter, cfg: dict | None = None):
         msg = (f"[critic] tentative {k} : risque={risk:.3f} (inc={f['unc_ratio']:.2f}, "
                f"flip={f['flip_dice']:.2f}, comp={f['n_components']}, aire={f['area_frac']:.3f}) -> {decision}")
         att = s.get("attempts", []) + [{"attempt": k, "strategy": s["strategy"], "risk": risk,
-                                        "features": f, "mask": s["mask"]}]
+                                        "features": f, "mask": s["mask"], "std": s.get("std")}]
         out = {"risk": risk, "decision": decision, "best": best, "attempts": att,
                "history": s["history"] + [msg]}
         if decision == "retry":
@@ -84,7 +87,7 @@ def build_graph(segmenter, cfg: dict | None = None):
             status = "needs_human"
         else:
             status = "accepted" if b["attempt"] == 0 else "accepted_after_retry"
-        return {"final_mask": b["mask"], "status": status, "risk": b["risk"]}
+        return {"final_mask": b["mask"], "final_std": b.get("std"), "status": status, "risk": b["risk"]}
 
     g = StateGraph(AgentState)
     for name, fn in [("orchestrator", orchestrator), ("segment", segment), ("critic", critic),

@@ -9,6 +9,7 @@ class AgentState(TypedDict, total=False):
     attempt: int             # 0 = premier passage, 1..max_retries = re-segmentations
     strategy: str            # base | tta | clahe
     mask: np.ndarray         # masque de la tentative courante (bool HxW)
+    std: np.ndarray          # carte d'écart-type MC-Dropout de la tentative courante (HxW)
     features: dict           # mesures du critic pour la tentative courante
     risk: float              # score de risque (0 = sûr, 1 = très douteux)
     decision: str            # accept | retry | escalate
@@ -16,4 +17,5 @@ class AgentState(TypedDict, total=False):
     attempts: list           # toutes les tentatives : attempt, strategy, risk, features, mask
     history: list            # trace lisible de toutes les décisions
     final_mask: np.ndarray
+    final_std: np.ndarray    # carte d'incertitude associée au masque final
     status: str              # accepted | accepted_after_retry | needs_human
