@@ -1,6 +1,6 @@
 # MedSeg-Agents
 
-[![tests](https://github.com/yesmine9/medseg_agents/actions/workflows/tests.yml/badge.svg)](https://github.com/yesmine9/medseg_agents/actions/workflows/tests.yml)
+![tests](https://github.com/yesmine9/medseg_agents/actions/workflows/tests.yml/badge.svg)
 
 **Polyp segmentation with a self-checking critic: a LangGraph multi-agent workflow that decides which masks can be
 trusted and sends the others to a human.**
