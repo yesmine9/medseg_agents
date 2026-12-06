@@ -270,6 +270,7 @@ def main():
                                "why": "risk = P(Dice < 0.7) from a logistic model chosen as the simplest "
                                       "candidate not significantly worse than the best (val, 5-fold CV); "
                                       "tau frozen on val before any test evaluation"}}
+    new_cfg.update({k: cfg[k] for k in ("tau_redo", "zones") if k in cfg})   # v1.1 keys (scripts/zones_val.py)
     json.dump(new_cfg, open("configs/critic.json", "w"), indent=2)
 
     figures(a0, y, dice0, scores, risk_oof, risk_in, tau, chosen["model"], worst)

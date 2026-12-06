@@ -31,6 +31,7 @@ def test_lock_records_every_run(tmp_path):
 
 
 def test_collector_refuses_test_split():
+    pytest.importorskip("torch")                       # the collector imports the U-Net segmenter
     from scripts.collect_val import collect
     with pytest.raises(SystemExit, match="refuses the test split"):
         collect("test", "unused")

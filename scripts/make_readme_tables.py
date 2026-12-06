@@ -73,6 +73,75 @@ def negative_results(val_configs: dict, val_critic: dict) -> str:
     return "\n".join(lines) + "\n"
 
 
+def false_alarms_by_size(zones_val: dict, test_final: dict) -> str:
+    from scripts.zones_val import wilson
+    val = {r["group"]: r for r in zones_val["false_alarms"]["gt_size_tercile"]}
+    test = {r["tercile"]: r for r in test_final["small_polyp_terciles"]}
+    lines = ["| Ground-truth polyp size (tercile) | Val: good masks escalated | Test: good masks escalated |",
+             "|---|---|---|"]
+    for t in ("small", "medium", "large"):
+        v, s = val[t], test[t]
+        good = s["n"] - s["failures"]
+        k = int(round(s["false_alarm_rate"] * good))
+        cv, ct = v["ci95_wilson"], wilson(k, good)
+        lines.append(f"| {t} | {v['false_alarms']}/{v['good_masks']} = {v['false_alarm_rate']:.0%} "
+                     f"[{cv[0]:.0%}, {cv[1]:.0%}] | {k}/{good} = {k / good:.0%} [{ct[0]:.0%}, {ct[1]:.0%}] |")
+    comp = {r["group"]: r for r in zones_val["false_alarms"]["n_components"]}
+    parts = ", ".join(f"{g} component{'s' if g != '1' else ''}: {comp[g]['false_alarm_rate']:.0%}"
+                      for g in ("1", "2", "3+") if g in comp)
+    return "\n".join(lines) + (f"\n\nGroups hold about 40 good masks each (Wilson 95% intervals in brackets), so the "
+                               f"size effect is uncertain. On validation, fragmentation is the stronger factor "
+                               f"({parts}).\n")
+
+
+ANNOTATION_NOTES = {   # qualitative observations from the figure; numbers below are generated
+    "ck2bxiswtxuw80838qkisqjwz": "ground truth also covers the adjacent mucosal fold; the model segments the polyp "
+                                 "head only (annotation ambiguity)",
+    "cju7ey10f2rvf0871bwbi9x82": "the prediction includes the polyp stalk, the ground truth does not "
+                                 "(annotation ambiguity)",
+    "cju3xwpgviwlx0871rwm15q7v": "an extra region is segmented next to the polyp",
+    "cju2uzabhs6er0993x3aaf87p": "only part of a two-lobed polyp is segmented",
+}
+
+
+def wrongly_accepted(test_final: dict) -> str:
+    rows = [f for f in test_final["failures"] if f["accepted"]]
+    lines = [f"Test failures accepted by the critic: {len(rows)} of {test_final['n_failures']}.", "",
+             "| Image | Dice | Critic risk | Observation |", "|---|---|---|---|"]
+    for f in sorted(rows, key=lambda r: r["dice"]):
+        lines.append(f"| `{f['stem']}` | {f['dice']:.2f} | {f['risk']:.3f} | "
+                     f"{ANNOTATION_NOTES.get(f['stem'], '')} |")
+    return "\n".join(lines) + "\n"
+
+
+def cv_bullets(tbl: dict, test_final: dict, zones: dict | None) -> str:
+    t = {r["row"]: r for r in tbl["test"]["rows"]}
+    acc, allr, rnd = t["Critic (B4), accepted"], t["Accept all (B1 = B3)"], t["Random selection, same coverage"]
+    au, op = test_final["critic_auroc"], test_final["operating_point"]
+    out = [
+        "- Built a LangGraph multi-agent pipeline for colonoscopy polyp segmentation (Kvasir-SEG) in which a critic "
+        "agent estimates, without ground truth, the probability that each mask is wrong (MC-Dropout uncertainty) "
+        "and routes untrusted cases to human review (research prototype, not a medical device).",
+        f"- On a held-out test set evaluated once (n = {tbl['test']['n_images']}), the critic accepted "
+        f"{acc['coverage']:.0%} of images automatically with a mean Dice of {_ci(acc, 'dice')} and a failure rate "
+        f"of {acc['failure_rate']:.1%}, versus Dice {_ci(allr, 'dice')} and {allr['failure_rate']:.1%} failures when "
+        f"accepting everything (random selection of the same size: {rnd['dice']:.3f}). The critic does not raise "
+        "the mean Dice; it makes the accepted masks more reliable.",
+        f"- Failure detection (Dice < 0.7) on test: AUROC {_ci(au, 'auroc')}; {op['failures_caught']} of "
+        f"{test_final['n_failures']} failures escalated. Critic signal and threshold chosen on validation with "
+        "bootstrap CIs and 5-fold cross-validation; negative results (preprocessing, re-segmentation loop) kept "
+        "and reported.",
+    ]
+    if zones:
+        z = {r["zone"]: r for r in zones["test"]["zones"]}
+        out.append(f"- Added a three-zone triage after the first test run (thresholds set on validation; v1.1): "
+                   f"{z['review']['share']:.0%} of test images need a quick look and {z['redo']['share']:.0%} a full "
+                   f"redo, the redo zone having a {z['redo']['failure_rate']:.0%} failure rate.")
+    out.append("- Streamlit demo with human-in-the-loop review, code-built explanations, a report agent whose "
+               "LLM output is rejected if any number is not in the measurements, CI on CPU with fake segmenters.")
+    return "\n".join(out) + "\n"
+
+
 def render_all() -> dict:
     tbl = json.loads((ROOT / "results/v1_table.json").read_text())
     tf = json.loads((ROOT / "results/v1/test_final.json").read_text())
@@ -80,6 +149,12 @@ def render_all() -> dict:
     sections = {"v1-test-table": main_table(tbl, "test"), "v1-val-table": main_table(tbl, "val"),
                 "claude-results": claude_results(tbl, tf, vc),
                 "v1-negative": negative_results(json.loads((ROOT / "results/v1/val_configs.json").read_text()), vc)}
+    zv = ROOT / "results/zones_val.json"
+    if zv.exists():
+        sections["false-alarms"] = false_alarms_by_size(json.loads(zv.read_text()), tf)
+    sections["wrongly-accepted"] = wrongly_accepted(tf)
+    zt = ROOT / "results/v1_1/zones_test.json"
+    sections["cv-bullets"] = cv_bullets(tbl, tf, json.loads(zt.read_text()) if zt.exists() else None)
     extra = ROOT / "results/v1_1/readme_sections.json"         # written by later blocks, if present
     if extra.exists():
         sections.update(json.loads(extra.read_text()))
@@ -99,7 +174,7 @@ def main(argv=None):
     a = ap.parse_args(argv)
     sections = render_all()
     stale = []
-    for f in (ROOT / "README.md", ROOT / "CLAUDE.md"):
+    for f in (ROOT / "README.md", ROOT / "CLAUDE.md", ROOT / "docs/cv_bullets.md"):
         old = f.read_text(encoding="utf-8")
         new = fill(old, sections)
         if new != old:
