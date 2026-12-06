@@ -8,3 +8,6 @@ logs/
 *.pt
 *.pth
 .env
+
+# the 7.8 MB demo weights are versioned on purpose (see docs/decisions.md)
+!models/unet_b1.pt
