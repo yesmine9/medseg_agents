@@ -33,8 +33,9 @@ def metrics(mask, gt):
     return {"dice": dice(mask, gt), "iou": iou(mask, gt), "hd95": hd95(mask, gt)}
 
 
-def collect(split: str, out_prefix: str):
-    if split == "test":
+def collect(split: str, out_prefix: str, _allow_test: bool = False):
+    """_allow_test is only set by scripts/eval_test.py, after its --confirm-final / lock-file checks."""
+    if split == "test" and not _allow_test:
         raise SystemExit("collect_val refuses the test split: use scripts/eval_test.py (run once).")
     set_seed(42)
     cfg = json.load(open("configs/critic.json"))
