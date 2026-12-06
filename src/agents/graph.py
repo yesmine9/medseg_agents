@@ -10,6 +10,7 @@ import numpy as np
 from langgraph.graph import StateGraph, START, END
 
 from .analysis import analyze_mask
+from .report import build_report
 from .critic import DEFAULT_CFG, critic_features, dice_bool, risk_score
 from .state import AgentState
 
@@ -45,7 +46,8 @@ def run_attempt(seg, img, strategy, cfg):
     return mask, std, flip_dice, mean_p
 
 
-def build_graph(segmenter, cfg: dict | None = None):
+def build_graph(segmenter, cfg: dict | None = None, report_engine: str = "template", llm=None):
+    """report_engine: 'template' (deterministic) or 'llm' (validated, falls back to the template)."""
     cfg = {**DEFAULT_CFG, **(cfg or {})}
 
     def orchestrator(s: AgentState):
@@ -97,9 +99,15 @@ def build_graph(segmenter, cfg: dict | None = None):
                + (f", region {m['grid_region']}" if not m["empty"] else ", empty mask"))
         return {"measurements": m, "history": s["history"] + [msg]}
 
+    def report(s: AgentState):
+        r = build_report(s["measurements"], s["risk"], s["status"], report_engine, llm)
+        msg = f"[report] engine={r['engine_used']} ({r['reason']})"
+        return {"report": r, "history": s["history"] + [msg]}
+
     g = StateGraph(AgentState)
     for name, fn in [("orchestrator", orchestrator), ("segment", segment), ("critic", critic),
-                     ("human_review", human_review), ("finalize", finalize), ("analysis", analysis)]:
+                     ("human_review", human_review), ("finalize", finalize), ("analysis", analysis),
+                     ("report", report)]:
         g.add_node(name, fn)
     g.add_edge(START, "orchestrator")
     g.add_edge("orchestrator", "segment")
@@ -108,7 +116,8 @@ def build_graph(segmenter, cfg: dict | None = None):
                             {"accept": "finalize", "retry": "orchestrator", "escalate": "human_review"})
     g.add_edge("human_review", "finalize")
     g.add_edge("finalize", "analysis")
-    g.add_edge("analysis", END)
+    g.add_edge("analysis", "report")
+    g.add_edge("report", END)
     return g.compile()
 
 
