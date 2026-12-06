@@ -1,0 +1,169 @@
+{
+ "rule": "demo",
+ "tau": 0.1,
+ "note": "B3 equals B1 by construction.",
+ "val": {
+  "n_images": 10,
+  "tau": 0.1,
+  "n_failures": 2,
+  "rows": [
+   {
+    "row": "Accept all (B1 = B3)",
+    "n": 10,
+    "coverage": 1.0,
+    "dice": 0.8,
+    "iou": 0.7000000000000001,
+    "hd95": 20.0,
+    "failure_rate": 0.1,
+    "dice_ci95": [
+     0.78,
+     0.8200000000000001
+    ]
+   },
+   {
+    "row": "B2 fixed preprocessing + U-Net",
+    "n": 10,
+    "coverage": 1.0,
+    "dice": 0.6,
+    "iou": 0.5,
+    "hd95": 20.0,
+    "failure_rate": 0.1,
+    "dice_ci95": [
+     0.58,
+     0.62
+    ]
+   },
+   {
+    "row": "Critic (B4), accepted",
+    "n": 6,
+    "coverage": 0.6,
+    "dice": 0.9,
+    "iou": 0.8,
+    "hd95": 20.0,
+    "failure_rate": 0.1,
+    "dice_ci95": [
+     0.88,
+     0.92
+    ]
+   },
+   {
+    "row": "Critic (B4), escalated",
+    "n": 4,
+    "coverage": 0.4,
+    "dice": 0.65,
+    "iou": 0.55,
+    "hd95": 20.0,
+    "failure_rate": 0.1,
+    "dice_ci95": [
+     0.63,
+     0.67
+    ]
+   },
+   {
+    "row": "Random selection, same coverage",
+    "n": 6,
+    "coverage": 0.6,
+    "dice": 0.8,
+    "iou": 0.7000000000000001,
+    "hd95": 20.0,
+    "failure_rate": 0.1,
+    "dice_ci95": [
+     0.78,
+     0.8200000000000001
+    ],
+    "n_draws": 10
+   },
+   {
+    "row": "Oracle selection, same coverage",
+    "n": 6,
+    "coverage": 0.6,
+    "dice": 0.95,
+    "iou": 0.85,
+    "hd95": 20.0,
+    "failure_rate": 0.1
+   }
+  ]
+ },
+ "test": {
+  "n_images": 10,
+  "tau": 0.1,
+  "n_failures": 2,
+  "rows": [
+   {
+    "row": "Accept all (B1 = B3)",
+    "n": 10,
+    "coverage": 1.0,
+    "dice": 0.8,
+    "iou": 0.7000000000000001,
+    "hd95": 20.0,
+    "failure_rate": 0.1,
+    "dice_ci95": [
+     0.78,
+     0.8200000000000001
+    ]
+   },
+   {
+    "row": "B2 fixed preprocessing + U-Net",
+    "n": 10,
+    "coverage": 1.0,
+    "dice": 0.6,
+    "iou": 0.5,
+    "hd95": 20.0,
+    "failure_rate": 0.1,
+    "dice_ci95": [
+     0.58,
+     0.62
+    ]
+   },
+   {
+    "row": "Critic (B4), accepted",
+    "n": 6,
+    "coverage": 0.6,
+    "dice": 0.9,
+    "iou": 0.8,
+    "hd95": 20.0,
+    "failure_rate": 0.1,
+    "dice_ci95": [
+     0.88,
+     0.92
+    ]
+   },
+   {
+    "row": "Critic (B4), escalated",
+    "n": 4,
+    "coverage": 0.4,
+    "dice": 0.65,
+    "iou": 0.55,
+    "hd95": 20.0,
+    "failure_rate": 0.1,
+    "dice_ci95": [
+     0.63,
+     0.67
+    ]
+   },
+   {
+    "row": "Random selection, same coverage",
+    "n": 6,
+    "coverage": 0.6,
+    "dice": 0.8,
+    "iou": 0.7000000000000001,
+    "hd95": 20.0,
+    "failure_rate": 0.1,
+    "dice_ci95": [
+     0.78,
+     0.8200000000000001
+    ],
+    "n_draws": 10
+   },
+   {
+    "row": "Oracle selection, same coverage",
+    "n": 6,
+    "coverage": 0.6,
+    "dice": 0.95,
+    "iou": 0.85,
+    "hd95": 20.0,
+    "failure_rate": 0.1
+   }
+  ]
+ }
+}
