@@ -1,0 +1,399 @@
+{
+  "split": "val",
+  "n_images": 150,
+  "failure_definition": "Dice < 0.7 at attempt 0",
+  "n_failures": 23,
+  "bootstrap_resamples": 2000,
+  "seed": 42,
+  "b1_attempt0": {
+    "dice": 0.8358721686277387,
+    "dice_ci95": [
+      0.8069237407387726,
+      0.8609794941472578
+    ],
+    "iou": 0.7462638537486057,
+    "hd95": 36.69174243633473
+  },
+  "failure_detection": [
+    {
+      "model": "single:unc_ratio",
+      "n_features": 1,
+      "auroc": 0.8640876412187607,
+      "auroc_ci95": [
+        0.7754034423837359,
+        0.93538903944595
+      ],
+      "diff_vs_best_ci95": [
+        0.0,
+        0.0
+      ],
+      "not_worse_than_best": true,
+      "evaluation": "no fitting (rank only)"
+    },
+    {
+      "model": "single:uncertain_ratio",
+      "n_features": 1,
+      "auroc": 0.8575830195138651,
+      "auroc_ci95": [
+        0.7581687430786268,
+        0.9358880515715455
+      ],
+      "diff_vs_best_ci95": [
+        -0.028766253277972175,
+        0.014735243055555505
+      ],
+      "not_worse_than_best": true,
+      "evaluation": "no fitting (rank only)"
+    },
+    {
+      "model": "logit:unc+flip",
+      "n_features": 2,
+      "auroc": 0.8514207463197535,
+      "auroc_ci95": [
+        0.7515768392769154,
+        0.9318187272727273
+      ],
+      "diff_vs_best_ci95": [
+        -0.033428412015212586,
+        0.00803866201628074
+      ],
+      "not_worse_than_best": true,
+      "evaluation": "out-of-fold (5x10 CV)"
+    },
+    {
+      "model": "hand-set risk (week 3)",
+      "n_features": 3,
+      "auroc": 0.8473125641903458,
+      "auroc_ci95": [
+        0.7515726140250691,
+        0.9284554529671717
+      ],
+      "diff_vs_best_ci95": [
+        -0.0461650377374491,
+        0.013962680061388382
+      ],
+      "not_worse_than_best": true,
+      "evaluation": "no fitting (rank only)"
+    },
+    {
+      "model": "logit:3 original signals",
+      "n_features": 3,
+      "auroc": 0.8449161246148579,
+      "auroc_ci95": [
+        0.742844633798902,
+        0.9271898085330922
+      ],
+      "diff_vs_best_ci95": [
+        -0.041540182388144865,
+        0.0032159999999998926
+      ],
+      "not_worse_than_best": true,
+      "evaluation": "out-of-fold (5x10 CV)"
+    },
+    {
+      "model": "logit:all",
+      "n_features": 9,
+      "auroc": 0.8373844573776105,
+      "auroc_ci95": [
+        0.7344897224937547,
+        0.9234664070523793
+      ],
+      "diff_vs_best_ci95": [
+        -0.06509011282640245,
+        0.006529850746268664
+      ],
+      "not_worse_than_best": true,
+      "evaluation": "out-of-fold (5x10 CV)"
+    },
+    {
+      "model": "single:entropy_fg",
+      "n_features": 1,
+      "auroc": 0.8305374871619309,
+      "auroc_ci95": [
+        0.7301997663512305,
+        0.916341159611993
+      ],
+      "diff_vs_best_ci95": [
+        -0.0923109243697479,
+        0.017470285789397733
+      ],
+      "not_worse_than_best": true,
+      "evaluation": "no fitting (rank only)"
+    },
+    {
+      "model": "single:flip_dice",
+      "n_features": 1,
+      "auroc": 0.8250599109893871,
+      "auroc_ci95": [
+        0.7182755471591622,
+        0.9150651851851852
+      ],
+      "diff_vs_best_ci95": [
+        -0.09391780182007184,
+        0.01575115610548677
+      ],
+      "not_worse_than_best": true,
+      "evaluation": "no fitting (rank only)"
+    },
+    {
+      "model": "single:std_mean_fg",
+      "n_features": 1,
+      "auroc": 0.8165011982197878,
+      "auroc_ci95": [
+        0.7151568360655738,
+        0.9054587350656447
+      ],
+      "diff_vs_best_ci95": [
+        -0.10816870401911403,
+        0.005985919020732326
+      ],
+      "not_worse_than_best": true,
+      "evaluation": "no fitting (rank only)"
+    },
+    {
+      "model": "single:n_components",
+      "n_features": 1,
+      "auroc": 0.6925710373159877,
+      "auroc_ci95": [
+        0.5702367119325031,
+        0.8143087224015901
+      ],
+      "diff_vs_best_ci95": [
+        -0.2910679217423402,
+        -0.06640164585918117
+      ],
+      "not_worse_than_best": false,
+      "evaluation": "no fitting (rank only)"
+    },
+    {
+      "model": "single:std_max",
+      "n_features": 1,
+      "auroc": 0.6901745977404998,
+      "auroc_ci95": [
+        0.5856622959281895,
+        0.7912616764542074
+      ],
+      "diff_vs_best_ci95": [
+        -0.2777717570671402,
+        -0.07740815940761436
+      ],
+      "not_worse_than_best": false,
+      "evaluation": "no fitting (rank only)"
+    },
+    {
+      "model": "single:unc_img",
+      "n_features": 1,
+      "auroc": 0.6761383087983567,
+      "auroc_ci95": [
+        0.5551561870784254,
+        0.7863081896863456
+      ],
+      "diff_vs_best_ci95": [
+        -0.2952188565127949,
+        -0.09659774794401174
+      ],
+      "not_worse_than_best": false,
+      "evaluation": "no fitting (rank only)"
+    },
+    {
+      "model": "single:area_frac",
+      "n_features": 1,
+      "auroc": 0.672030126668949,
+      "auroc_ci95": [
+        0.5640334337282011,
+        0.7791714669738862
+      ],
+      "diff_vs_best_ci95": [
+        -0.3135986814915786,
+        -0.06818045656842307
+      ],
+      "not_worse_than_best": false,
+      "evaluation": "no fitting (rank only)"
+    }
+  ],
+  "chosen_model": {
+    "name": "single:unc_ratio",
+    "features": [
+      "unc_ratio"
+    ],
+    "auroc_oof": 0.8640876412187607,
+    "auroc_in_sample": 0.8640876412187607,
+    "selection_rule": "fewest features among candidates whose paired-bootstrap AUROC difference to the best candidate has a 95% CI containing 0"
+  },
+  "threshold_rule": "largest coverage such that mean Dice of accepted val images >= 0.9",
+  "tau": 0.10812795891125393,
+  "operating_point_in_sample": {
+    "coverage": 0.62,
+    "n_accepted": 93,
+    "n_escalated": 57,
+    "dice_accepted": 0.9018524024559118,
+    "dice_escalated": 0.7282202081712456,
+    "coverage_ci95": [
+      0.5466666666666666,
+      0.7
+    ],
+    "dice_accepted_ci95": [
+      0.8784286963586533,
+      0.9207180970654223
+    ],
+    "failures_accepted": 3,
+    "failures_escalated": 20,
+    "successes_escalated": 37
+  },
+  "operating_point_cv_estimate": {
+    "coverage": 0.6133333333333333,
+    "dice_accepted": 0.9025124100117622,
+    "dice_escalated": 0.7301669581565292
+  },
+  "hand_set_critic_at_provisional_tau": {
+    "tau": 0.15,
+    "coverage": 0.41333333333333333,
+    "n_accepted": 62,
+    "n_escalated": 88,
+    "dice_accepted": 0.9165665736968559,
+    "dice_escalated": 0.7790192923290423
+  },
+  "small_polyp_bias": [
+    {
+      "tercile": "small",
+      "n": 50,
+      "gt_area_pct_range": [
+        1.23,
+        9.77
+      ],
+      "failures": 9,
+      "dice_attempt0": 0.8195252582572827,
+      "mean_unc_ratio": 0.6073791696723135,
+      "chosen_auroc": 0.964769647696477,
+      "chosen_escalation_rate": 0.42,
+      "chosen_false_alarm_rate": 0.2926829268292683,
+      "chosen_missed_failures": 0,
+      "hand_auroc": 0.9647696476964769,
+      "hand_escalation_rate": 0.56,
+      "hand_false_alarm_rate": 0.4634146341463415,
+      "hand_missed_failures": 0
+    },
+    {
+      "tercile": "medium",
+      "n": 50,
+      "gt_area_pct_range": [
+        9.93,
+        21.93
+      ],
+      "failures": 4,
+      "dice_attempt0": 0.8838922642079808,
+      "mean_unc_ratio": 0.27120061631588593,
+      "chosen_auroc": 0.7771739130434783,
+      "chosen_escalation_rate": 0.24,
+      "chosen_false_alarm_rate": 0.1956521739130435,
+      "chosen_missed_failures": 1,
+      "hand_auroc": 0.7445652173913044,
+      "hand_escalation_rate": 0.44,
+      "hand_false_alarm_rate": 0.41304347826086957,
+      "hand_missed_failures": 1
+    },
+    {
+      "tercile": "large",
+      "n": 50,
+      "gt_area_pct_range": [
+        22.27,
+        65.92
+      ],
+      "failures": 10,
+      "dice_attempt0": 0.804198983417952,
+      "mean_unc_ratio": 0.3846720775903457,
+      "chosen_auroc": 0.78,
+      "chosen_escalation_rate": 0.48,
+      "chosen_false_alarm_rate": 0.4,
+      "chosen_missed_failures": 2,
+      "hand_auroc": 0.7424999999999999,
+      "hand_escalation_rate": 0.76,
+      "hand_false_alarm_rate": 0.725,
+      "hand_missed_failures": 1
+    }
+  ],
+  "retries": {
+    "strategies": [
+      "base",
+      "tta",
+      "clahe"
+    ],
+    "dice_per_attempt": {
+      "base": 0.8358721686277387,
+      "tta": 0.8410100984674214,
+      "clahe": 0.7584009752999661
+    },
+    "dice_per_attempt_ci95": {
+      "base": [
+        0.8069237407387726,
+        0.8609794941472578
+      ],
+      "tta": [
+        0.8109942007487837,
+        0.8679784248629361
+      ],
+      "clahe": [
+        0.7231615000381979,
+        0.7929803668670374
+      ]
+    },
+    "critic_min_risk_attempt_dice": 0.8424599767922568,
+    "oracle_best_attempt_dice": 0.8647693600647237,
+    "oracle_gain_ci95": [
+      0.021506956990719465,
+      0.03789295697621383
+    ],
+    "critic_pick_gain_ci95": [
+      0.00022403163118735032,
+      0.013403044750038189
+    ],
+    "policies": [
+      {
+        "max_retries": 0,
+        "coverage": 0.62,
+        "dice_all": 0.8358721686277387,
+        "dice_accepted": 0.9018524024559118,
+        "accepted_after_retry": 0
+      },
+      {
+        "max_retries": 1,
+        "coverage": 0.6533333333333333,
+        "dice_all": 0.8365904864746745,
+        "dice_accepted": 0.8961075759256801,
+        "accepted_after_retry": 5
+      },
+      {
+        "max_retries": 2,
+        "coverage": 0.7266666666666667,
+        "dice_all": 0.842310470776044,
+        "dice_accepted": 0.8975059689606,
+        "accepted_after_retry": 16
+      }
+    ],
+    "decision_max_retries": 0,
+    "decision_rule": "keep retries only if they add >= 2% coverage at the same tau with accepted Dice >= 0.9"
+  },
+  "wrongly_accepted_failures": [
+    {
+      "stem": "cju1drnhbrb9409935wi7vkhg",
+      "dice": 0.13166095357147217,
+      "risk": 0.06505390486026479,
+      "gt_area_frac": 0.3643798828125,
+      "area_frac": 0.02734375
+    },
+    {
+      "stem": "cju5hjxaae3i40850h5z2laf5",
+      "dice": 0.6829149402895265,
+      "risk": 0.03586421036756306,
+      "gt_area_frac": 0.1647796630859375,
+      "area_frac": 0.0856475830078125
+    },
+    {
+      "stem": "cju34repocy5208780gswillm",
+      "dice": 0.6990549828191621,
+      "risk": 0.09047421084468973,
+      "gt_area_frac": 0.22357177734375,
+      "area_frac": 0.13165283203125
+    }
+  ]
+}

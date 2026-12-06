@@ -1,0 +1,12 @@
+{
+  "runs": [
+    {
+      "started_utc": "2026-12-06T10:42:46+00:00",
+      "git_commit": "d575ac5ad1567979635c15774e2fc10a9f01d6f0",
+      "critic_config_md5": "5ae0cc78c38194d4fd3842e45fdf1a5e",
+      "checkpoint": "models\\unet_b1.pt",
+      "checkpoint_md5": "bc5867da83fb0376aefc3b40bd806f25",
+      "forced": false
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "critic_config_v1.json": "5ae0cc78c38194d4fd3842e45fdf1a5e",
+  "test_final.json": "07a88c53b3ca6a634cf7ed21c99617bf",
+  "test_final.lock": "60a9b87a414d8a52a1aee6d409049a86",
+  "test_final.md": "09891c97d3bd1a4a39bc10525b768c12",
+  "test_per_image.csv": "039da61986cd0f42fa7157bcfa70a89f",
+  "val_configs.json": "9ad481e70cde920c9e389b64d3f1bbbd",
+  "val_configs.md": "534cc8cffc233ddc7cf0a55239e347ee",
+  "val_critic.json": "7b82dca61133f27ad99aa17ea09b2eb8",
+  "val_per_image.csv": "26b8443057a0d8cace56f5e03599d2c1"
+}

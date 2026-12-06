@@ -1,0 +1,2 @@
+# frozen v1 results: stored byte-for-byte so their md5 manifest holds on every OS
+results/v1/** -text

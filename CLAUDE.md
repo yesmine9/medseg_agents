@@ -58,6 +58,13 @@ Critic risk = `w_unc*min(unc_ratio,cap)/cap + w_flip*(1-flip_dice) + w_shape*sha
 Not the same as `uncertain_ratio` from `uncertainty_summary(mean_p, std_p)` (pixels with 0.2 < mean p < 0.8 over the
 predicted area), which is the week-2 signal with val AUROC 0.892. `segment_mc(img, T)` returns `(mask, mean_p, std_p)`.
 
+## Integrity policy after the test run (full text: `docs/protocol.md`)
+- The test split was used once (v1). Design decisions use validation / CV on validation only, never the test.
+- `results/v1/` is frozen (md5 in `results/v1/MANIFEST.json`, checked by `tests/test_protocol.py`). Never overwrite.
+- Any new rule evaluated on test is "v1.1", written to `results/v1_1/`, reported next to v1 with the sentence
+  "v1 (single threshold) was evaluated first; the two-zone rule was added afterwards, with thresholds set on validation".
+- Recompute test metrics from `results/v1/test_per_image.csv`; never re-run the model on test without approval.
+
 ## Rules (never break them)
 1. The ground truth never enters `AgentState` or any agent. Only evaluation scripts see it.
 2. The test split (150 images) is used ONCE, in `scripts/eval_test.py`, after weights and threshold are frozen.

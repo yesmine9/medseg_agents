@@ -1,0 +1,495 @@
+{
+  "split": "test",
+  "n_images": 150,
+  "failure_definition": "Dice < 0.7",
+  "n_failures": 23,
+  "critic": {
+    "risk_model": "logistic",
+    "tau_risk": 0.10812795891125393,
+    "max_retries": 0,
+    "threshold_rule": "largest coverage such that mean Dice of accepted val images >= 0.9"
+  },
+  "configs": {
+    "B1/all": {
+      "n": 150,
+      "dice": 0.8385618305528889,
+      "dice_ci95": [
+        0.8090427930703866,
+        0.8668679842219202
+      ],
+      "iou": 0.7557066560246941,
+      "iou_ci95": [
+        0.7213840062842638,
+        0.7889135861791235
+      ],
+      "hd95": 32.20160676131478,
+      "hd95_ci95": [
+        26.096716218601614,
+        38.41924186943105
+      ],
+      "hd95_undefined": 0
+    },
+    "B2/all": {
+      "n": 150,
+      "dice": 0.6716059660006632,
+      "dice_ci95": [
+        0.6203519931055868,
+        0.7186656875126654
+      ],
+      "iou": 0.5750462285495803,
+      "iou_ci95": [
+        0.5258038462274649,
+        0.6207986318368085
+      ],
+      "hd95": 49.56281714169413,
+      "hd95_ci95": [
+        42.63318278985039,
+        56.675320951973255
+      ],
+      "hd95_undefined": 7
+    },
+    "B3/all": {
+      "n": 150,
+      "dice": 0.8385618305528889,
+      "dice_ci95": [
+        0.8090427930703866,
+        0.8668679842219202
+      ],
+      "iou": 0.7557066560246941,
+      "iou_ci95": [
+        0.7213840062842638,
+        0.7889135861791235
+      ],
+      "hd95": 32.20160676131478,
+      "hd95_ci95": [
+        26.096716218601614,
+        38.41924186943105
+      ],
+      "hd95_undefined": 0
+    },
+    "B4/all": {
+      "n": 150,
+      "dice": 0.8385618305528889,
+      "dice_ci95": [
+        0.8090427930703866,
+        0.8668679842219202
+      ],
+      "iou": 0.7557066560246941,
+      "iou_ci95": [
+        0.7213840062842638,
+        0.7889135861791235
+      ],
+      "hd95": 32.20160676131478,
+      "hd95_ci95": [
+        26.096716218601614,
+        38.41924186943105
+      ],
+      "hd95_undefined": 0,
+      "coverage": 0.62,
+      "escalation_rate": 0.38,
+      "coverage_ci95": [
+        0.5466666666666666,
+        0.7
+      ]
+    },
+    "B4/accepted": {
+      "n": 93,
+      "dice": 0.9129436738638301,
+      "dice_ci95": [
+        0.891199932006252,
+        0.9310623942993931
+      ],
+      "iou": 0.8522262084966348,
+      "iou_ci95": [
+        0.8240944112035276,
+        0.8765956175760419
+      ],
+      "hd95": 19.017058849977886,
+      "hd95_ci95": [
+        13.94947011930958,
+        25.024788335472802
+      ],
+      "hd95_undefined": 0
+    }
+  },
+  "critic_auroc": {
+    "signal": "frozen critic",
+    "auroc": 0.84251968503937,
+    "auroc_ci95": [
+      0.7476822016874247,
+      0.9258096755291387
+    ]
+  },
+  "signal_ablation_auroc": [
+    {
+      "signal": "frozen critic",
+      "auroc": 0.84251968503937,
+      "auroc_ci95": [
+        0.7476822016874247,
+        0.9258096755291387
+      ]
+    },
+    {
+      "signal": "hand-set risk (week 3)",
+      "auroc": 0.8332762752482027,
+      "auroc_ci95": [
+        0.7424567701059264,
+        0.9176166833360139
+      ]
+    },
+    {
+      "signal": "single:unc_ratio",
+      "auroc": 0.84251968503937,
+      "auroc_ci95": [
+        0.7476822016874247,
+        0.9258096755291387
+      ]
+    },
+    {
+      "signal": "single:uncertain_ratio",
+      "auroc": 0.8490243067442657,
+      "auroc_ci95": [
+        0.7625552430695058,
+        0.926480632899163
+      ]
+    },
+    {
+      "signal": "single:flip_dice",
+      "auroc": 0.828483396097227,
+      "auroc_ci95": [
+        0.7436741941675895,
+        0.902773141808361
+      ]
+    },
+    {
+      "signal": "single:entropy_fg",
+      "auroc": 0.8343033207805547,
+      "auroc_ci95": [
+        0.7557532649253731,
+        0.903694259236604
+      ]
+    },
+    {
+      "signal": "single:std_mean_fg",
+      "auroc": 0.8141047586442999,
+      "auroc_ci95": [
+        0.7238946192696192,
+        0.8964585972283174
+      ]
+    },
+    {
+      "signal": "single:n_components",
+      "auroc": 0.7408421773365287,
+      "auroc_ci95": [
+        0.6394200336700339,
+        0.8413301901905244
+      ]
+    },
+    {
+      "signal": "single:std_max",
+      "auroc": 0.6015063334474495,
+      "auroc_ci95": [
+        0.4763617247272043,
+        0.7227907271996784
+      ]
+    },
+    {
+      "signal": "single:unc_img",
+      "auroc": 0.7411845258473125,
+      "auroc_ci95": [
+        0.6488544564303274,
+        0.8342379261363636
+      ]
+    },
+    {
+      "signal": "single:area_frac",
+      "auroc": 0.592605272167066,
+      "auroc_ci95": [
+        0.4643162344208211,
+        0.7168198148148146
+      ]
+    }
+  ],
+  "operating_point": {
+    "coverage": 0.62,
+    "escalation_rate": 0.38,
+    "dice_accepted": 0.9129436738638301,
+    "dice_escalated": 0.7172019809403007,
+    "failures_caught": 19,
+    "failures_accepted": 4,
+    "good_masks_escalated": 38,
+    "val_target_dice_accepted": 0.9
+  },
+  "coverage_curve_dice_accepted": {
+    "50%": {
+      "critic": 0.9297962496399157,
+      "oracle": 0.9511296853860122
+    },
+    "60%": {
+      "critic": 0.9166839973180934,
+      "oracle": 0.9426290490723939
+    },
+    "70%": {
+      "critic": 0.907672082427199,
+      "oracle": 0.9325145642223983
+    },
+    "80%": {
+      "critic": 0.8850816070904124,
+      "oracle": 0.9162021421530658
+    },
+    "90%": {
+      "critic": 0.8741499716290548,
+      "oracle": 0.8895767956006236
+    },
+    "100%": {
+      "critic": 0.838561830552889,
+      "oracle": 0.8385618305528891
+    }
+  },
+  "small_polyp_terciles": [
+    {
+      "tercile": "small",
+      "n": 50,
+      "failures": 7,
+      "dice_attempt0": 0.8666703536781735,
+      "escalation_rate": 0.36,
+      "missed_failures": 2,
+      "false_alarm_rate": 0.3023255813953488
+    },
+    {
+      "tercile": "medium",
+      "n": 50,
+      "failures": 8,
+      "dice_attempt0": 0.8365733653220169,
+      "escalation_rate": 0.32,
+      "missed_failures": 1,
+      "false_alarm_rate": 0.21428571428571427
+    },
+    {
+      "tercile": "large",
+      "n": 50,
+      "failures": 8,
+      "dice_attempt0": 0.8124417726584764,
+      "escalation_rate": 0.46,
+      "missed_failures": 1,
+      "false_alarm_rate": 0.38095238095238093
+    }
+  ],
+  "failures": [
+    {
+      "stem": "cju2tpfa5uyx408359datxqqj",
+      "dice": 0.05052974736416015,
+      "risk": 0.9258188428514131,
+      "accepted": false,
+      "gt_area_frac": 0.101531982421875,
+      "area_frac": 0.01080322265625,
+      "n_components": 2
+    },
+    {
+      "stem": "cju7fbndk2sl608015ravktum",
+      "dice": 0.14866939612143465,
+      "risk": 0.9031608761383749,
+      "accepted": false,
+      "gt_area_frac": 0.1103973388671875,
+      "area_frac": 0.0088653564453125,
+      "n_components": 1
+    },
+    {
+      "stem": "cju7d8m3b2e210755l8fj1yph",
+      "dice": 0.2091014697751952,
+      "risk": 0.5367771088371016,
+      "accepted": false,
+      "gt_area_frac": 0.2705230712890625,
+      "area_frac": 0.031585693359375,
+      "n_components": 4
+    },
+    {
+      "stem": "cju1dg44i4z3w0801nyz4p6zf",
+      "dice": 0.25397590363243433,
+      "risk": 0.5081642288924018,
+      "accepted": false,
+      "gt_area_frac": 0.00872802734375,
+      "area_frac": 0.054595947265625,
+      "n_components": 3
+    },
+    {
+      "stem": "cju7dwe282dc309876rco45ts",
+      "dice": 0.3235270476676974,
+      "risk": 0.18910533420492578,
+      "accepted": false,
+      "gt_area_frac": 0.3182525634765625,
+      "area_frac": 0.0614166259765625,
+      "n_components": 2
+    },
+    {
+      "stem": "ck2bxiswtxuw80838qkisqjwz",
+      "dice": 0.38445104187069046,
+      "risk": 0.02947675058981054,
+      "accepted": true,
+      "gt_area_frac": 0.4423828125,
+      "area_frac": 0.1075592041015625,
+      "n_components": 1
+    },
+    {
+      "stem": "cju8doa16u5gh0818w1ywda3q",
+      "dice": 0.39949659007908384,
+      "risk": 0.5909372846382128,
+      "accepted": false,
+      "gt_area_frac": 0.7171630859375,
+      "area_frac": 0.1800384521484375,
+      "n_components": 4
+    },
+    {
+      "stem": "cju2uzabhs6er0993x3aaf87p",
+      "dice": 0.41535144459322676,
+      "risk": 0.09212531435691075,
+      "accepted": true,
+      "gt_area_frac": 0.1013946533203125,
+      "area_frac": 0.075531005859375,
+      "n_components": 2
+    },
+    {
+      "stem": "cju5ufn3skquf0818dhapnhba",
+      "dice": 0.4200073556507906,
+      "risk": 0.459019802660699,
+      "accepted": false,
+      "gt_area_frac": 0.0377960205078125,
+      "area_frac": 0.1281585693359375,
+      "n_components": 5
+    },
+    {
+      "stem": "cju84dsvaklpx098750hp83x4",
+      "dice": 0.44134408769754496,
+      "risk": 0.1792063977434718,
+      "accepted": false,
+      "gt_area_frac": 0.3816986083984375,
+      "area_frac": 0.1082763671875,
+      "n_components": 1
+    },
+    {
+      "stem": "cju1ewnoh5z030855vpex9uzt",
+      "dice": 0.48069197640519457,
+      "risk": 0.15713324715103058,
+      "accepted": false,
+      "gt_area_frac": 0.101806640625,
+      "area_frac": 0.3198089599609375,
+      "n_components": 2
+    },
+    {
+      "stem": "cju76o55nymqd0871h31sph9w",
+      "dice": 0.5070257611529844,
+      "risk": 0.8984985768455541,
+      "accepted": false,
+      "gt_area_frac": 0.00665283203125,
+      "area_frac": 0.0194091796875,
+      "n_components": 3
+    },
+    {
+      "stem": "cju5ca9hcatkc0801jzwe7tfx",
+      "dice": 0.5247685675957545,
+      "risk": 0.4113373919845185,
+      "accepted": false,
+      "gt_area_frac": 0.1580810546875,
+      "area_frac": 0.0578460693359375,
+      "n_components": 5
+    },
+    {
+      "stem": "cju7dizi82h2i0755doucgnt3",
+      "dice": 0.549569329507687,
+      "risk": 0.13479726643843895,
+      "accepted": false,
+      "gt_area_frac": 0.0752716064453125,
+      "area_frac": 0.195770263671875,
+      "n_components": 2
+    },
+    {
+      "stem": "cju5clr68b48r0755cmuvponm",
+      "dice": 0.5828974577352767,
+      "risk": 0.8931421132941099,
+      "accepted": false,
+      "gt_area_frac": 0.085601806640625,
+      "area_frac": 0.0398406982421875,
+      "n_components": 6
+    },
+    {
+      "stem": "cju2z6ez69g4u0801qwt088lw",
+      "dice": 0.5871649520624705,
+      "risk": 0.3821100585057486,
+      "accepted": false,
+      "gt_area_frac": 0.306243896484375,
+      "area_frac": 0.12982177734375,
+      "n_components": 4
+    },
+    {
+      "stem": "cju6z7e4bwgdd0987ogkzq9kt",
+      "dice": 0.5924515235480583,
+      "risk": 0.3584991646630656,
+      "accepted": false,
+      "gt_area_frac": 0.1473236083984375,
+      "area_frac": 0.1170806884765625,
+      "n_components": 5
+    },
+    {
+      "stem": "cju3xwpgviwlx0871rwm15q7v",
+      "dice": 0.5926593689659198,
+      "risk": 0.09875947699322024,
+      "accepted": true,
+      "gt_area_frac": 0.070220947265625,
+      "area_frac": 0.166748046875,
+      "n_components": 2
+    },
+    {
+      "stem": "cju35i2e63uxr0835h7zgkg9k",
+      "dice": 0.635681008497475,
+      "risk": 0.43664703122468346,
+      "accepted": false,
+      "gt_area_frac": 0.1726531982421875,
+      "area_frac": 0.105743408203125,
+      "n_components": 5
+    },
+    {
+      "stem": "cju7ey10f2rvf0871bwbi9x82",
+      "dice": 0.6606786427176494,
+      "risk": 0.03850291016594978,
+      "accepted": true,
+      "gt_area_frac": 0.059112548828125,
+      "area_frac": 0.10906982421875,
+      "n_components": 1
+    },
+    {
+      "stem": "cju2hdr06v2bq0799mbm3bks1",
+      "dice": 0.6641509433976505,
+      "risk": 0.156911701513279,
+      "accepted": false,
+      "gt_area_frac": 0.234527587890625,
+      "area_frac": 0.1253509521484375,
+      "n_components": 2
+    },
+    {
+      "stem": "cju1cdxvz48hw0801i0fjwcnk",
+      "dice": 0.6780383795335572,
+      "risk": 0.3109271162465077,
+      "accepted": false,
+      "gt_area_frac": 0.0643310546875,
+      "area_frac": 0.121734619140625,
+      "n_components": 2
+    },
+    {
+      "stem": "cju8c2rqzs5t80850d0zky5dy",
+      "dice": 0.69214316892254,
+      "risk": 0.1611263994493342,
+      "accepted": false,
+      "gt_area_frac": 0.3111114501953125,
+      "area_frac": 0.3880462646484375,
+      "n_components": 5
+    }
+  ],
+  "lock": {
+    "started_utc": "2026-12-06T10:42:46+00:00",
+    "git_commit": "d575ac5ad1567979635c15774e2fc10a9f01d6f0",
+    "critic_config_md5": "5ae0cc78c38194d4fd3842e45fdf1a5e",
+    "checkpoint": "models\\unet_b1.pt",
+    "checkpoint_md5": "bc5867da83fb0376aefc3b40bd806f25",
+    "forced": false
+  }
+}
