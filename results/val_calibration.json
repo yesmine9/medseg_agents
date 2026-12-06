@@ -1,0 +1,200 @@
+{
+  "split": "val",
+  "failure_definition": "Dice < 0.7 at attempt 0",
+  "features": [
+    "unc_ratio"
+  ],
+  "rule": "The rule below was written before computing:\nthe risk is labelled \"P(Dice < 0.7)\" only if, OUT OF FOLD on validation (same 1-feature logistic model refitted in\nrepeated stratified 5-fold CV, as in scripts/calibrate_critic.py):\n  1. the Brier skill score against the base rate has a bootstrap 95% CI entirely above 0;\n  2. the calibration slope CI contains 1 and the calibration-in-the-large (mean risk - failure rate) CI contains 0;\n  3. in each of 5 equal-count bins of the risk, the mean risk lies inside the Wilson 95% CI of the observed\n     failure rate.",
+  "out_of_fold": {
+    "n": 150,
+    "failures": 23,
+    "brier": 0.09228656726172149,
+    "brier_base_rate": 0.12982222222222223,
+    "brier_skill": 0.289131200483145,
+    "mean_risk": 0.154301593068666,
+    "failure_rate": 0.15333333333333332,
+    "citl": 0.0009682597353326827,
+    "calibration_slope": 1.0397098520848984,
+    "calibration_intercept": 0.041827117465341915,
+    "ece": 0.012662676075176129,
+    "bins": [
+      {
+        "n": 30,
+        "risk_min": 0.010942663418756854,
+        "risk_max": 0.029774488187846383,
+        "mean_risk": 0.022009482428714637,
+        "failures": 0,
+        "observed_rate": 0.0,
+        "observed_ci95_wilson": [
+          0.0,
+          0.113517091390478
+        ],
+        "mean_risk_inside_ci": true
+      },
+      {
+        "n": 30,
+        "risk_min": 0.02999370832932201,
+        "risk_max": 0.05676580395787898,
+        "mean_risk": 0.041185623363736275,
+        "failures": 1,
+        "observed_rate": 0.03333333333333333,
+        "observed_ci95_wilson": [
+          0.0059084379948573795,
+          0.16670751396958874
+        ],
+        "mean_risk_inside_ci": true
+      },
+      {
+        "n": 30,
+        "risk_min": 0.057093969308167826,
+        "risk_max": 0.10396703006590277,
+        "mean_risk": 0.07964782675750907,
+        "failures": 3,
+        "observed_rate": 0.1,
+        "observed_ci95_wilson": [
+          0.03459925995971615,
+          0.25621441315266624
+        ],
+        "mean_risk_inside_ci": true
+      },
+      {
+        "n": 30,
+        "risk_min": 0.10554508172372176,
+        "risk_max": 0.20449896827498626,
+        "mean_risk": 0.13754890040048767,
+        "failures": 4,
+        "observed_rate": 0.13333333333333333,
+        "observed_ci95_wilson": [
+          0.05309569424218104,
+          0.2968168394441695
+        ],
+        "mean_risk_inside_ci": true
+      },
+      {
+        "n": 30,
+        "risk_min": 0.20998765281271128,
+        "risk_max": 0.9844285876981791,
+        "mean_risk": 0.4911161323928822,
+        "failures": 15,
+        "observed_rate": 0.5,
+        "observed_ci95_wilson": [
+          0.33153851227173764,
+          0.6684614877282624
+        ],
+        "mean_risk_inside_ci": true
+      }
+    ],
+    "brier_skill_ci95": [
+      0.09014361525797207,
+      0.4573424180880819
+    ],
+    "calibration_slope_ci95": [
+      0.7156306825924915,
+      1.5537414104480423
+    ],
+    "citl_ci95": [
+      -0.048677321052324765,
+      0.048708722209367776
+    ]
+  },
+  "in_sample_frozen_v1": {
+    "n": 150,
+    "failures": 23,
+    "brier": 0.08948233122811161,
+    "brier_base_rate": 0.12982222222222223,
+    "brier_skill": 0.31073178615799,
+    "mean_risk": 0.15335834840251247,
+    "failure_rate": 0.15333333333333332,
+    "citl": 2.501506917915175e-05,
+    "calibration_slope": 1.0897349209690221,
+    "calibration_intercept": 0.11752500770080146,
+    "ece": 0.01601715781857513,
+    "bins": [
+      {
+        "n": 30,
+        "risk_min": 0.009217795629437451,
+        "risk_max": 0.027890902938205845,
+        "mean_risk": 0.020925680676086533,
+        "failures": 0,
+        "observed_rate": 0.0,
+        "observed_ci95_wilson": [
+          0.0,
+          0.113517091390478
+        ],
+        "mean_risk_inside_ci": true
+      },
+      {
+        "n": 30,
+        "risk_min": 0.030467971689735647,
+        "risk_max": 0.05512568283701861,
+        "mean_risk": 0.04036306347325435,
+        "failures": 1,
+        "observed_rate": 0.03333333333333333,
+        "observed_ci95_wilson": [
+          0.0059084379948573795,
+          0.16670751396958874
+        ],
+        "mean_risk_inside_ci": true
+      },
+      {
+        "n": 30,
+        "risk_min": 0.05564965116221604,
+        "risk_max": 0.10462176135187701,
+        "mean_risk": 0.07881668807004481,
+        "failures": 2,
+        "observed_rate": 0.06666666666666667,
+        "observed_ci95_wilson": [
+          0.01847663532769335,
+          0.21323817721072091
+        ],
+        "mean_risk_inside_ci": true
+      },
+      {
+        "n": 30,
+        "risk_min": 0.10541453449742755,
+        "risk_max": 0.20279016570509215,
+        "mean_risk": 0.13609778380544305,
+        "failures": 5,
+        "observed_rate": 0.16666666666666666,
+        "observed_ci95_wilson": [
+          0.07336434240351683,
+          0.33564705185680177
+        ],
+        "mean_risk_inside_ci": true
+      },
+      {
+        "n": 30,
+        "risk_min": 0.20510787627348773,
+        "risk_max": 0.9840729523822092,
+        "mean_risk": 0.49058852598773367,
+        "failures": 15,
+        "observed_rate": 0.5,
+        "observed_ci95_wilson": [
+          0.33153851227173764,
+          0.6684614877282624
+        ],
+        "mean_risk_inside_ci": true
+      }
+    ],
+    "brier_skill_ci95": [
+      0.11562914765975342,
+      0.47546623277660804
+    ],
+    "calibration_slope_ci95": [
+      0.7665831839496847,
+      1.6054618385961055
+    ],
+    "citl_ci95": [
+      -0.05073342607416837,
+      0.04756471281394164
+    ]
+  },
+  "checks": {
+    "brier_skill_ci_above_0": true,
+    "slope_ci_contains_1": true,
+    "citl_ci_contains_0": true,
+    "all_bins_inside_wilson_ci": true
+  },
+  "calibrated": true,
+  "label": "P(Dice < 0.7)"
+}

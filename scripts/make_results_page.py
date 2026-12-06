@@ -64,6 +64,12 @@ def build() -> str:
              "<h2>Validation (where the critic and tau were chosen)</h2>", table_html(tbl["val"]),
              f"<p>Chosen signal: <b>{vc['chosen_model']['name']}</b>. Rule: {html.escape(vc['threshold_rule'])}.</p>",
              "<div class='grid'>" + fig("val_coverage_risk.png", "coverage risk val") + fig("val_roc.png", "roc") + "</div>"]
+    cal = _load("results/val_calibration.json")
+    if cal:
+        from scripts.make_readme_tables import risk_calibration
+        parts.append("<h3>Calibration of the risk (validation)</h3><div class='grid'><p>"
+                     + html.escape(risk_calibration(cal)) + "</p>" + fig("val_reliability.png", "reliability")
+                     + "</div>")
     v11 = _load("results/v1_1/summary.json")
     if v11:
         parts.append("<h2>v1.1 (added after the v1 test run)</h2><p class='warn'>v1 (single threshold) was evaluated "

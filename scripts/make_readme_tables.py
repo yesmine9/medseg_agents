@@ -114,6 +114,21 @@ def wrongly_accepted(test_final: dict) -> str:
     return "\n".join(lines) + "\n"
 
 
+def risk_calibration(cal: dict) -> str:
+    o, i = cal["out_of_fold"], cal["in_sample_frozen_v1"]
+    c = lambda v: f"[{v[0]:.2f}, {v[1]:.2f}]"  # noqa: E731
+    verdict = ("passes the calibration check fixed in advance, so the app shows it as P(Dice < 0.7)"
+               if cal["calibrated"] else "fails the calibration check fixed in advance, so the app calls it a "
+               "risk score, not a probability")
+    return (f"Validation, out of fold ({o['n']} images, {o['failures']} failures): Brier score {o['brier']:.3f} vs "
+            f"{o['brier_base_rate']:.3f} for the base rate (skill {o['brier_skill']:.2f} {c(o['brier_skill_ci95'])}), "
+            f"calibration slope {o['calibration_slope']:.2f} {c(o['calibration_slope_ci95'])}, mean risk minus "
+            f"failure rate {o['citl']:+.3f} {c(o['citl_ci95'])}, ECE {o['ece']:.3f} ({len(o['bins'])} equal-count "
+            f"bins). In sample (frozen model, optimistic): Brier {i['brier']:.3f}. The risk {verdict}. With "
+            f"{o['failures']} failures the intervals are wide: this does not show the risk is calibrated on new "
+            "data, only that validation does not contradict it.\n")
+
+
 def cv_bullets(tbl: dict, test_final: dict, zones: dict | None) -> str:
     t = {r["row"]: r for r in tbl["test"]["rows"]}
     acc, allr, rnd = t["Critic (B4), accepted"], t["Accept all (B1 = B3)"], t["Random selection, same coverage"]
@@ -153,6 +168,9 @@ def render_all() -> dict:
     if zv.exists():
         sections["false-alarms"] = false_alarms_by_size(json.loads(zv.read_text()), tf)
     sections["wrongly-accepted"] = wrongly_accepted(tf)
+    cal = ROOT / "results/val_calibration.json"
+    if cal.exists():
+        sections["risk-calibration"] = risk_calibration(json.loads(cal.read_text()))
     zt = ROOT / "results/v1_1/zones_test.json"
     sections["cv-bullets"] = cv_bullets(tbl, tf, json.loads(zt.read_text()) if zt.exists() else None)
     extra = ROOT / "results/v1_1/readme_sections.json"         # written by later blocks, if present

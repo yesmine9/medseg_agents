@@ -99,6 +99,13 @@ validation in `results/selective_val.json` (used to decide), test in `results/v1
 (reported only). On validation the frozen signal has the lowest AURC; on test it is statistically tied with
 entropy, flip inconsistency and the hand-set risk, and only the number of components is clearly worse.
 
+### Is the risk a probability? (calibration, validation only)
+<!-- BEGIN:risk-calibration -->
+Validation, out of fold (150 images, 23 failures): Brier score 0.092 vs 0.130 for the base rate (skill 0.29 [0.09, 0.46]), calibration slope 1.04 [0.72, 1.55], mean risk minus failure rate +0.001 [-0.05, 0.05], ECE 0.013 (5 equal-count bins). In sample (frozen model, optimistic): Brier 0.089. The risk passes the calibration check fixed in advance, so the app shows it as P(Dice < 0.7). With 23 failures the intervals are wide: this does not show the risk is calibrated on new data, only that validation does not contradict it.
+<!-- END:risk-calibration -->
+
+![Reliability curve on validation](docs/figures/val_reliability.png)
+
 ### Negative results (kept on purpose)
 <!-- BEGIN:v1-negative -->
 | Validation (150 images) | Dice |
