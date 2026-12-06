@@ -1,0 +1,254 @@
+{
+  "split": "val",
+  "n_images": 150,
+  "failure_definition": "Dice < 0.7",
+  "v1": {
+    "tau_accept": 0.10812795891125393,
+    "coverage": 0.62,
+    "escalated": 57,
+    "good_masks_escalated": 37,
+    "false_alarm_rate": 0.29133858267716534
+  },
+  "false_alarms": {
+    "gt_size_tercile": [
+      {
+        "group": "large",
+        "n": 50,
+        "good_masks": 40,
+        "false_alarms": 16,
+        "false_alarm_rate": 0.4,
+        "ci95_wilson": [
+          0.2634811061240136,
+          0.5540438017260649
+        ],
+        "failures": 10
+      },
+      {
+        "group": "medium",
+        "n": 50,
+        "good_masks": 46,
+        "false_alarms": 9,
+        "false_alarm_rate": 0.1956521739130435,
+        "ci95_wilson": [
+          0.10650490444121799,
+          0.331715377411692
+        ],
+        "failures": 4
+      },
+      {
+        "group": "small",
+        "n": 50,
+        "good_masks": 41,
+        "false_alarms": 12,
+        "false_alarm_rate": 0.2926829268292683,
+        "ci95_wilson": [
+          0.1760901763305888,
+          0.44479757076139725
+        ],
+        "failures": 9
+      }
+    ],
+    "n_components": [
+      {
+        "group": "1",
+        "n": 86,
+        "good_masks": 79,
+        "false_alarms": 12,
+        "false_alarm_rate": 0.1518987341772152,
+        "ci95_wilson": [
+          0.08908180320986644,
+          0.2470005515490952
+        ],
+        "failures": 7
+      },
+      {
+        "group": "2",
+        "n": 21,
+        "good_masks": 17,
+        "false_alarms": 7,
+        "false_alarm_rate": 0.4117647058823529,
+        "ci95_wilson": [
+          0.21610786039131383,
+          0.6399492561448447
+        ],
+        "failures": 4
+      },
+      {
+        "group": "3+",
+        "n": 43,
+        "good_masks": 31,
+        "false_alarms": 18,
+        "false_alarm_rate": 0.5806451612903226,
+        "ci95_wilson": [
+          0.40765964352020967,
+          0.7358469692645074
+        ],
+        "failures": 12
+      }
+    ],
+    "image_row": [
+      {
+        "group": "lower",
+        "n": 21,
+        "good_masks": 16,
+        "false_alarms": 3,
+        "false_alarm_rate": 0.1875,
+        "ci95_wilson": [
+          0.06591478773586765,
+          0.4300935986845823
+        ],
+        "failures": 5
+      },
+      {
+        "group": "middle",
+        "n": 115,
+        "good_masks": 102,
+        "false_alarms": 32,
+        "false_alarm_rate": 0.3137254901960784,
+        "ci95_wilson": [
+          0.23182840733684668,
+          0.4091445182425097
+        ],
+        "failures": 13
+      },
+      {
+        "group": "upper",
+        "n": 14,
+        "good_masks": 9,
+        "false_alarms": 2,
+        "false_alarm_rate": 0.2222222222222222,
+        "ci95_wilson": [
+          0.06322376231222723,
+          0.5474166563271946
+        ],
+        "failures": 5
+      }
+    ]
+  },
+  "normalisations": {
+    "per predicted area (v1 unc_ratio)": {
+      "auroc": 0.8640876412187607,
+      "auroc_5fold_mean": 0.8609692307692308,
+      "auroc_5fold_sd": 0.08956076380983574,
+      "false_alarm_rate_at_v1_coverage": 0.29133858267716534,
+      "auroc_minus_v1_ci95": [
+        0.0,
+        0.0
+      ],
+      "false_alarm_minus_v1_ci95": [
+        0.0,
+        0.0
+      ],
+      "clearly_better_than_v1": false
+    },
+    "per perimeter": {
+      "auroc": 0.7928791509756933,
+      "auroc_5fold_mean": 0.8039692307692308,
+      "auroc_5fold_sd": 0.08811580062353533,
+      "false_alarm_rate_at_v1_coverage": 0.30708661417322836,
+      "auroc_minus_v1_ci95": [
+        -0.11730874508702979,
+        -0.028098225559163092
+      ],
+      "false_alarm_minus_v1_ci95": [
+        -0.015748031496062964,
+        0.03306473829201098
+      ],
+      "clearly_better_than_v1": false
+    },
+    "per sqrt(area)": {
+      "auroc": 0.811708319068812,
+      "auroc_5fold_mean": 0.8250923076923076,
+      "auroc_5fold_sd": 0.10571257671507042,
+      "false_alarm_rate_at_v1_coverage": 0.30708661417322836,
+      "auroc_minus_v1_ci95": [
+        -0.09664403367003362,
+        -0.014219576719576743
+      ],
+      "false_alarm_minus_v1_ci95": [
+        -0.016393442622950838,
+        0.03199999999999997
+      ],
+      "clearly_better_than_v1": false
+    },
+    "per image (unc_img)": {
+      "auroc": 0.6761383087983567,
+      "auroc_5fold_mean": 0.6806769230769231,
+      "auroc_5fold_sd": 0.10784677274046052,
+      "false_alarm_rate_at_v1_coverage": 0.33858267716535434,
+      "auroc_minus_v1_ci95": [
+        -0.2952188565127948,
+        -0.09659774794401174
+      ],
+      "false_alarm_minus_v1_ci95": [
+        0.007633587786259553,
+        0.08000000000000002
+      ],
+      "clearly_better_than_v1": false
+    }
+  },
+  "decision_normalisation": "keep v1 (per predicted area)",
+  "redo_rule": "lowest risk threshold >= tau_accept such that >= 60% of val images with risk >= tau_redo have Dice < 0.7, with at least 5 images in the zone",
+  "tau_redo": 0.4345488493758975,
+  "tau_redo_bootstrap": {
+    "found_in": 0.977,
+    "median": 0.37568718372352333,
+    "ci95": [
+      0.15716015382646792,
+      0.5979456327318526
+    ]
+  },
+  "zones": [
+    {
+      "zone": "accept",
+      "n": 93,
+      "share": 0.62,
+      "failure_rate": 0.03225806451612903,
+      "failure_rate_ci95_wilson": [
+        0.011030412935116203,
+        0.09059533467748004
+      ],
+      "dice": 0.9018524024559118,
+      "share_dice_below_0.5": 0.010752688172043012
+    },
+    {
+      "zone": "review",
+      "n": 41,
+      "share": 0.2733333333333333,
+      "failure_rate": 0.24390243902439024,
+      "failure_rate_ci95_wilson": [
+        0.13824855751022433,
+        0.39343630654458195
+      ],
+      "dice": 0.792146477143318,
+      "share_dice_below_0.5": 0.024390243902439025
+    },
+    {
+      "zone": "redo",
+      "n": 16,
+      "share": 0.10666666666666667,
+      "failure_rate": 0.625,
+      "failure_rate_ci95_wilson": [
+        0.3864064709793481,
+        0.815190174452472
+      ],
+      "dice": 0.5644091439303103,
+      "share_dice_below_0.5": 0.5
+    }
+  ],
+  "v1_operating_point": {
+    "tau": 0.10812795891125393,
+    "coverage": 0.62,
+    "dice_accepted": 0.9018524024559118,
+    "failures_detected": 20,
+    "failures_missed": 3,
+    "escalation_rate": 0.38,
+    "false_alarm_rate": 0.29133858267716534,
+    "failure_rate_accepted": 0.03225806451612903
+  },
+  "human_load": {
+    "look_share (review)": 0.2733333333333333,
+    "redo_share": 0.10666666666666667,
+    "automatic_share (accept)": 0.62
+  }
+}

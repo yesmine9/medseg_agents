@@ -32,5 +32,15 @@
     "target_dice": 0.9,
     "failure_definition": "Dice < 0.7 at attempt 0",
     "why": "risk = P(Dice < 0.7) from a logistic model chosen as the simplest candidate not significantly worse than the best (val, 5-fold CV); tau frozen on val before any test evaluation"
+  },
+  "tau_redo": 0.4345488493758975,
+  "zones": {
+    "version": "v1.1",
+    "rule_accept": "risk < tau_risk (v1, unchanged)",
+    "rule_redo": "lowest risk threshold >= tau_accept such that >= 60% of val images with risk >= tau_redo have Dice < 0.7, with at least 5 images in the zone",
+    "review": "tau_risk <= risk < tau_redo: quick human check (confirm or correct)",
+    "redo": "risk >= tau_redo: mask probably unusable, redo the segmentation by hand",
+    "calibration": "validation only, scripts/zones_val.py -> results/zones_val.json",
+    "normalisation": "unchanged (uncertain pixels / predicted area); no alternative was clearly better on val"
   }
 }

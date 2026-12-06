@@ -11,7 +11,7 @@ from langgraph.graph import StateGraph, START, END
 
 from .analysis import analyze_mask
 from .report import build_report
-from .critic import DEFAULT_CFG, critic_features, dice_bool, risk_score
+from .critic import DEFAULT_CFG, critic_features, dice_bool, risk_score, zone_of
 from .state import AgentState
 
 STRATEGIES = ["base", "tta", "clahe"]   # one per attempt (0, 1, 2); base == U-Net alone
@@ -91,7 +91,9 @@ def build_graph(segmenter, cfg: dict | None = None, report_engine: str = "templa
             status = "needs_human"
         else:
             status = "accepted" if b["attempt"] == 0 else "accepted_after_retry"
-        return {"final_mask": b["mask"], "final_std": b.get("std"), "status": status, "risk": b["risk"]}
+        zone = zone_of(b["risk"], cfg)
+        return {"final_mask": b["mask"], "final_std": b.get("std"), "status": status, "risk": b["risk"],
+                "zone": zone, "history": s["history"] + [f"[triage] zone -> {zone}"]}
 
     def analysis(s: AgentState):
         m = analyze_mask(s["final_mask"], s.get("final_std"))

@@ -99,3 +99,13 @@ def load_critic_cfg(path: str = "configs/critic.json") -> dict:
     from pathlib import Path
     p = Path(path)
     return {**DEFAULT_CFG, **(json.loads(p.read_text()) if p.exists() else {})}
+
+
+def zone_of(risk: float, cfg: dict) -> str:
+    """Three-zone triage (v1.1): accept (risk < tau_accept), redo (risk >= tau_redo), review otherwise.
+
+    tau_accept is the v1 tau_risk; without tau_redo every non-accepted case is 'review'."""
+    if risk < cfg["tau_risk"]:
+        return "accept"
+    tr = cfg.get("tau_redo")
+    return "redo" if tr is not None and risk >= tr else "review"
