@@ -46,6 +46,11 @@ def run_attempt(seg, img, strategy, cfg):
     return mask, std, flip_dice, mean_p
 
 
+def forward_passes(strategy: str, cfg: dict) -> int:
+    """Network forward passes of one attempt: plain + horizontal flip (+ vertical flip for tta) + mc_T MC-Dropout."""
+    return (3 if strategy == "tta" else 2) + int(cfg["mc_T"])
+
+
 def build_graph(segmenter, cfg: dict | None = None, report_engine: str = "template", llm=None):
     """report_engine: 'template' (deterministic) or 'llm' (validated, falls back to the template)."""
     cfg = {**DEFAULT_CFG, **(cfg or {})}
@@ -92,12 +97,14 @@ def build_graph(segmenter, cfg: dict | None = None, report_engine: str = "templa
         else:
             status = "accepted" if b["attempt"] == 0 else "accepted_after_retry"
         zone = zone_of(b["risk"], cfg)
+        n_fwd = sum(forward_passes(a["strategy"], cfg) for a in s["attempts"])
         return {"final_mask": b["mask"], "final_std": b.get("std"), "status": status, "risk": b["risk"],
-                "zone": zone, "history": s["history"] + [f"[triage] zone -> {zone}"]}
+                "zone": zone, "forward_passes": n_fwd, "history": s["history"] + [f"[triage] zone -> {zone}"]}
 
     def analysis(s: AgentState):
         m = analyze_mask(s["final_mask"], s.get("final_std"))
-        msg = (f"[analysis] area {m['area_pct']}% of image, {m['n_components']} component(s)"
+        msg = (f"[analysis] area {m['area_pct']}% of image, {m['n_regions']} region(s)"
+               + (f" + {m['n_tiny_fragments']} tiny fragment(s) left out" if m["n_tiny_fragments"] else "")
                + (f", region {m['grid_region']}" if not m["empty"] else ", empty mask"))
         return {"measurements": m, "history": s["history"] + [msg]}
 

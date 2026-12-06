@@ -21,4 +21,5 @@ class AgentState(TypedDict, total=False):
     measurements: dict       # analysis agent: area, diameter, bbox, region... (pixels / % only)
     report: dict             # report agent: text, engine, validation result
     zone: str                # v1.1 triage: accept | review | redo (status is unchanged)
+    forward_passes: int      # network forward passes over all attempts (plain, flips, MC-Dropout)
     status: str              # accepted | accepted_after_retry | needs_human

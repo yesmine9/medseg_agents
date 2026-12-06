@@ -101,3 +101,59 @@ def test_corrections_and_uploads(tmp_path):
 
 def test_logs_are_git_ignored():
     assert "logs/" in Path(".gitignore").read_text()
+
+
+# ---------------------------------------------------------------- app fixes (reasons, slider, label, hardware)
+from src.agents.critic import load_critic_cfg  # noqa: E402
+from src.app_core import hardware_label, passes_label, risk_label, tau_slider_bounds  # noqa: E402
+
+FROZEN = load_critic_cfg("configs/critic.json")
+
+
+def test_reasons_are_non_empty_strings_on_the_real_config():
+    res = run_pipeline(build_graph(FakeSeg256(), FROZEN), prepare_image(np.zeros((256, 256, 3), np.uint8)), "x")
+    for tau in (FROZEN["tau_risk"], 0.3):
+        lines = decision_reasons(res["features"], res["measurements"], res["risk"], FROZEN, tau)
+        assert len(lines) >= 3 and all(isinstance(t, str) and t.strip() for t in lines)
+    assert decision_reasons({}, {}, 0.5, FROZEN, 0.1)[0].strip()         # broken input: still one line
+
+
+def test_tau_slider_default_is_exact_and_below_redo():
+    b = tau_slider_bounds(FROZEN)
+    assert b["value"] == FROZEN["tau_risk"]                                # exact, not rounded to 0.108
+    assert b["min_value"] <= b["value"] < b["max_value"] < FROZEN["tau_redo"]
+    assert abs(round((b["value"] - b["min_value"]) / b["step"]) * b["step"] - (b["value"] - b["min_value"])) < 1e-9
+    assert decide(b["max_value"], FROZEN, b["max_value"] + 1e-9)["zone"] == "accept"
+    assert decide(FROZEN["tau_redo"], FROZEN, b["max_value"])["zone"] == "redo"   # redo zone never swallowed
+    assert tau_slider_bounds({"tau_risk": 0.2})["max_value"] <= 0.95
+
+
+def test_risk_label_follows_validation_calibration(tmp_path):
+    f = tmp_path / "cal.json"
+    assert risk_label(f) == "risk score"                                   # no evidence -> no probability claim
+    f.write_text(json.dumps({"label": "P(Dice < 0.7)"}))
+    assert risk_label(f) == "P(Dice < 0.7)"
+
+
+def test_forward_passes_and_hardware_labels():
+    res = run_pipeline(build_graph(FakeSeg256(), FROZEN), prepare_image(np.zeros((256, 256, 3), np.uint8)), "x")
+    assert res["forward_passes"] == FROZEN["mc_T"] + 2
+    assert passes_label(res["forward_passes"], FROZEN) == "12 forward passes (1 plain + 1 flipped + 10 MC-Dropout)"
+    assert hardware_label("cpu") == "CPU"
+
+
+def test_streamlit_app_smoke():
+    """Runs the real app headless (needs streamlit, torch, the checkpoint and the local validation data)."""
+    import pytest
+    pytest.importorskip("streamlit"); pytest.importorskip("torch")
+    if not Path("data/splits.json").exists() or not Path("data/raw/kvasir-seg/images").exists():
+        pytest.skip("Kvasir-SEG not present locally")
+    from streamlit.testing.v1 import AppTest
+    at = AppTest.from_file(str(Path("app/streamlit_app.py").resolve()), default_timeout=180)
+    at.run()
+    assert not at.exception
+    why = [e for e in at.expander if e.label == "Why this decision"][0]
+    assert why.markdown and all(line.strip("- ").strip() for line in why.markdown[0].value.splitlines())
+    sl = at.slider[0]
+    assert sl.value == FROZEN["tau_risk"] and sl.max < FROZEN["tau_redo"]
+    assert any("forward passes" in c.value for c in at.caption)

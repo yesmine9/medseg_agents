@@ -36,6 +36,8 @@ Review recommendation: whether a human should check the mask, consistent with th
 Strict rules:
 - Every number you write must appear verbatim in the JSON. Do not compute, convert or round new numbers.
 - Sizes are in pixels or % of the image only. Never use mm or cm.
+- If n_tiny_fragments is above 0, describe the mask as n_regions main region(s) and n_tiny_fragments tiny \
+fragments; all other measurements refer to the main region(s) only.
 - No diagnosis, no histology, no clinical advice, no treatment suggestion. Do not name a disease.
 - Plain text, no Markdown, under 120 words."""
 
@@ -80,15 +82,28 @@ def validate_report(text: str, payload: dict) -> tuple[bool, str]:
 
 
 # ------------------------------------------------------------------ engines
+def _plural(n: int, word: str) -> str:
+    return f"{n} {word}" + ("" if n == 1 else "s")
+
+
+def regions_phrase(m: dict) -> str:
+    """'one connected region', '3 separate regions', or '1 main region and 2 tiny fragments'."""
+    n, k = m["n_regions"], m.get("n_tiny_fragments", 0)
+    if k:
+        return f"{_plural(n, 'main region')} and {_plural(k, 'tiny fragment')}"
+    return "one connected region" if n == 1 else f"{n} separate regions"
+
+
 def template_report(payload: dict) -> str:
     m, risk, status = payload["measurements"], payload["critic_risk"], payload["status"]
     if m.get("empty"):
         finding = "Finding: the model did not segment any region in this image."
     else:
-        comp = "one connected region" if m["n_components"] == 1 else f"{m['n_components']} separate regions"
-        finding = (f"Finding: the model segmented {comp} covering {m['area_pct']}% of the image "
+        finding = (f"Finding: the model segmented {regions_phrase(m)} covering {m['area_pct']}% of the image "
                    f"({m['area_px']} pixels, equivalent diameter {m['equivalent_diameter_px']} pixels), "
                    f"centred in the {m['grid_region']} part of the image.")
+        if m.get("n_tiny_fragments"):
+            finding += " Tiny fragments are left out of these measurements."
     conf = f"Confidence: the critic estimates a failure risk of {risk}"
     if "contour_uncertainty_mean_std" in m:
         conf += f"; mean MC-Dropout standard deviation on the contour is {m['contour_uncertainty_mean_std']}"

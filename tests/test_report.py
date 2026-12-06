@@ -69,3 +69,14 @@ def test_graph_produces_validated_report():
     out = run_one(build_graph(FakeSeg()), _contrasted(), "r")
     assert out["report"]["validated"] and out["report"]["engine_used"] == "template"
     assert out["history"][-1].startswith("[report]")
+
+
+def test_template_names_tiny_fragments():
+    m = np.zeros((100, 100), bool); m[20:70, 20:70] = True; m[90, 90] = True; m[5:7, 90:92] = True
+    p = report_payload(analyze_mask(m), 0.2, "needs_human")
+    t = template_report(p)
+    assert "1 main region and 2 tiny fragments" in t and validate_report(t, p) == (True, "ok")
+    m2 = np.zeros((100, 100), bool); m2[20:70, 20:70] = True; m2[90, 90] = True
+    assert "1 main region and 1 tiny fragment " in template_report(report_payload(analyze_mask(m2), 0.2, "accepted"))
+    one = np.zeros((100, 100), bool); one[20:70, 20:70] = True
+    assert "one connected region" in template_report(report_payload(analyze_mask(one), 0.2, "accepted"))

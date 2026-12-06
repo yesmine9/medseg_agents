@@ -16,8 +16,9 @@ import pandas as pd  # noqa: E402
 import streamlit as st  # noqa: E402
 
 from src.app_core import (append_review, contours_overlay, coverage_at, decide, decision_reasons,  # noqa: E402
-                          load_gt_mask, overlay, prepare_image, read_mask_png, resolve_checkpoint, review_error,
-                          run_pipeline, save_correction, save_upload, uncertainty_map)
+                          hardware_label, load_gt_mask, overlay, passes_label, prepare_image, read_mask_png,
+                          resolve_checkpoint, review_error, risk_label, run_pipeline, save_correction, save_upload,
+                          tau_slider_bounds, uncertainty_map)
 from src.eval.metrics import dice as dice_score  # noqa: E402
 
 st.set_page_config(page_title="MedSeg-Agents", layout="wide")
@@ -36,7 +37,7 @@ def load(report_engine: str):
     from src.tools.unet_segmenter import UNetSegmenter
     cfg = load_critic_cfg(str(ROOT / "configs/critic.json"))
     seg = UNetSegmenter(ckpt=resolve_checkpoint(ROOT))
-    return build_graph(seg, cfg, report_engine=report_engine), cfg
+    return build_graph(seg, cfg, report_engine=report_engine), cfg, hardware_label(seg.device)
 
 
 @st.cache_data(show_spinner=False)
@@ -83,6 +84,7 @@ def coverage_plot(risk, dice, tau):
 st.title("MedSeg-Agents: polyp segmentation with a self-checking critic")
 st.warning(DISCLAIMER, icon="⚠️")
 graph, cfg = None, None
+RISK_LABEL = risk_label(ROOT / "results/val_calibration.json")
 
 with st.sidebar:
     st.header("Input")
@@ -105,10 +107,12 @@ with st.sidebar:
     engine = st.selectbox("Report engine", ["template", "llm"],
                           help="llm needs `pip install anthropic`, credentials and MEDSEG_LLM_MODEL; "
                                "any failure falls back to the template.")
-    graph, cfg = load(engine)
+    graph, cfg, hardware = load(engine)
     st.header("Decision threshold")
-    tau = st.slider("tau (accept if risk < tau)", 0.01, 0.95, float(round(cfg["tau_risk"], 3)), 0.001,
-                    format="%.3f", help=f"Frozen value: {cfg['tau_risk']:.3f}. Changing it does not re-run the model.")
+    tau = st.slider("tau (accept if risk < tau)", format="%.3f", **tau_slider_bounds(cfg),
+                    help=f"Default: the frozen value {cfg['tau_risk']}. The maximum stays below the redo threshold "
+                         f"({cfg.get('tau_redo', float('nan')):.3f}) so the zones never overlap. Changing tau does "
+                         "not re-run the model.")
     curve = val_curve()
     if curve is not None:
         st.pyplot(coverage_plot(*curve, tau), clear_figure=True)
@@ -127,7 +131,7 @@ if st.session_state.get("key") != key:
         for k in ("review_saved", "correction_saved", "verdict"):
             st.session_state.pop(k, None)
 res = st.session_state["result"]
-custom_tau = abs(tau - cfg["tau_risk"]) > 5e-4          # the slider rounds to 3 decimals
+custom_tau = abs(tau - cfg["tau_risk"]) > 5e-4          # half a slider step: float noise of the grid
 if not custom_tau:
     tau = cfg["tau_risk"]
 dec = decide(res["risk"], cfg, tau)
@@ -146,18 +150,20 @@ if show_gt:
                   caption=f"Ground truth (green) vs prediction (orange): Dice {dice_score(res['mask'], gt):.3f}")
 
 m1, m2, m3, m4 = st.columns(4)
-m1.metric("Critic risk (P(Dice < 0.7))", f"{res['risk']:.3f}")
+m1.metric("Critic risk score" if RISK_LABEL == "risk score" else f"Critic risk: {RISK_LABEL}", f"{res['risk']:.3f}",
+          help="Calibration checked on validation (Brier score, reliability curve): results/val_calibration.json.")
 m2.metric("Threshold tau" + (" (custom)" if custom_tau else ""), f"{tau:.3f}")
 m3.metric("Zone", ZONE_TEXT[dec["zone"]][0])
 m4.metric("Pipeline time", f"{res['seconds']:.2f} s")
+m4.caption(" · ".join(x for x in (hardware, passes_label(res.get("forward_passes"), cfg, res["n_attempts"])) if x))
 msg = ZONE_TEXT[dec["zone"]][1]
 {"accept": st.success, "review": st.warning, "redo": st.error}[dec["zone"]](msg)
 if custom_tau:
     st.caption(f"With the frozen tau ({cfg['tau_risk']:.3f}) the zone is **{res['zone']}**.")
 
-with st.expander("Why this decision", expanded=dec["zone"] != "accept"):
-    for line in decision_reasons(res["features"], res["measurements"], res["risk"], cfg, tau):
-        st.markdown(f"- {line}")
+with st.expander("Why this decision", expanded=True):
+    reasons = decision_reasons(res["features"], res["measurements"], res["risk"], cfg, tau)
+    st.markdown("\n".join(f"- {line}" for line in reasons))
 
 left, right = st.columns(2)
 with left:

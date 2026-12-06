@@ -56,7 +56,49 @@ def run_pipeline(graph, img: np.ndarray, stem: str = "") -> dict:
             "zone": out.get("zone"), "features": out["best"]["features"],
             "mask": out["final_mask"], "std": out.get("final_std"), "history": out["history"],
             "measurements": out["measurements"], "report": out["report"],
-            "n_attempts": len(out["attempts"]), "seconds": time.perf_counter() - t0}
+            "n_attempts": len(out["attempts"]), "forward_passes": out.get("forward_passes"),
+            "seconds": time.perf_counter() - t0}
+
+
+def hardware_label(device: str) -> str:
+    """'GPU NVIDIA GeForce RTX 3050 ... (cuda)' or 'CPU', from the segmenter's torch device."""
+    if str(device).startswith("cuda"):
+        try:
+            import torch
+            return f"GPU {torch.cuda.get_device_name(torch.device(device))}"
+        except Exception:               # noqa: BLE001  (label only, never blocks the app)
+            return "GPU (cuda)"
+    return "CPU"
+
+
+def passes_label(n: int | None, cfg: dict, n_attempts: int = 1) -> str:
+    if not n:
+        return ""
+    t = int(cfg["mc_T"])
+    if n_attempts == 1 and n == t + 2:
+        return f"{n} forward passes (1 plain + 1 flipped + {t} MC-Dropout)"
+    return f"{n} forward passes over {n_attempts} attempt(s)"
+
+
+# ---------------------------------------------------------------- tau slider and risk label
+def tau_slider_bounds(cfg: dict, step: float = 0.001, lo: float = 0.01, hi: float = 0.95) -> dict:
+    """Slider grid that contains the frozen tau EXACTLY (default value) and stays strictly below tau_redo,
+    so that the accept zone can never overlap the redo zone."""
+    tau = float(cfg["tau_risk"])
+    top = min(hi, cfg["tau_redo"]) if cfg.get("tau_redo") is not None else hi
+    k_lo = math.floor((tau - lo) / step + 1e-9)
+    k_hi = math.ceil((top - tau) / step - 1e-9) - 1
+    while k_hi > 0 and tau + k_hi * step >= top:
+        k_hi -= 1
+    return {"min_value": tau - k_lo * step, "max_value": tau + max(k_hi, 0) * step, "value": tau, "step": step}
+
+
+def risk_label(path: str | Path = "results/val_calibration.json") -> str:
+    """'P(Dice < 0.7)' only if the validation calibration check passed, else 'risk score'."""
+    try:
+        return json.loads(Path(path).read_text())["label"]
+    except (FileNotFoundError, KeyError, ValueError):
+        return "risk score"
 
 
 def overlay(img: np.ndarray, mask: np.ndarray, color=(37, 125, 224), alpha=0.45) -> np.ndarray:
@@ -117,7 +159,15 @@ def unc_ratio_at_risk(cfg: dict, risk: float) -> float | None:
 
 
 def decision_reasons(features: dict, measurements: dict, risk: float, cfg: dict, tau: float) -> list:
-    """Plain sentences explaining the decision, built from the critic signals only."""
+    """Plain sentences explaining the decision, built from the critic signals only. Never empty."""
+    try:
+        out = [s.strip() for s in _reasons(features or {}, measurements or {}, risk, cfg, tau) if s and s.strip()]
+    except (KeyError, TypeError, ValueError, ZeroDivisionError) as e:
+        out = [f"Detailed reasons unavailable ({type(e).__name__})."]
+    return out or [f"Risk {risk:.3f} compared with tau = {tau:.3f}."]
+
+
+def _reasons(features: dict, measurements: dict, risk: float, cfg: dict, tau: float) -> list:
     out = []
     u, u_tau = features["unc_ratio"], unc_ratio_at_risk(cfg, tau)
     if u_tau is not None:
@@ -130,7 +180,11 @@ def decision_reasons(features: dict, measurements: dict, risk: float, cfg: dict,
     if n == 0:
         out.append("The model predicted no region at all.")
     elif n > 1:
-        out.append(f"The mask is split into {n} separate regions; fragmented masks fail more often on validation.")
+        k = measurements.get("n_tiny_fragments", 0)
+        tiny = (f" ({k} of them tiny fragment{'s' if k > 1 else ''}, under 1% of the largest, left out of the "
+                "measurements)") if k else ""
+        out.append(f"The mask is split into {n} separate regions{tiny}; fragmented masks fail more often on "
+                   "validation.")
     else:
         out.append("The mask is a single connected region.")
     if "contour_uncertainty_mean_std" in measurements:
@@ -139,6 +193,8 @@ def decision_reasons(features: dict, measurements: dict, risk: float, cfg: dict,
     a = features["area_frac"]
     if a < cfg.get("tiny_area_frac", 0.002):
         out.append(f"The predicted region is tiny ({100 * a:.2f}% of the image).")
+    elif "area_pct" in measurements:                   # same number as the report (tiny fragments left out)
+        out.append(f"The predicted region covers {measurements['area_pct']}% of the image.")
     else:
         out.append(f"The predicted region covers {100 * a:.1f}% of the image.")
     out.append(f"Resulting risk {risk:.3f} -> {'accepted' if risk < tau else 'sent to a human'}.")

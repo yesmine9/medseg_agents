@@ -46,7 +46,7 @@ def geometry(d: pd.DataFrame, masks_path: str) -> pd.DataFrame:
     for s in d["stem"]:
         m = np.unpackbits(M[f"{s}__a0"])[: H * W].reshape(H, W).astype(bool)
         per.append(int((m & ~binary_erosion(m)).sum()))
-        reg.append(analyze_mask(m).get("grid_region", "empty"))
+        reg.append(analyze_mask(m, min_fragment_frac=0.0).get("grid_region", "empty"))   # as frozen in v1.1
     d = d.copy()
     d["perimeter_px"], d["region"] = per, reg
     d["area_px"] = np.rint(d["area_frac"] * H * W).astype(int)
