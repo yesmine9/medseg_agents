@@ -1,0 +1,115 @@
+{
+  "version": "v1.1",
+  "statement": "v1 (single threshold) was evaluated first; the two-zone rule was added afterwards, with thresholds set on validation.",
+  "evaluated_utc": "2026-12-06T13:19:01+00:00",
+  "critic_config_md5": "2fe59ae1e8ec52f5368394496115f2dc",
+  "tau_accept": 0.10812795891125393,
+  "tau_redo": 0.4345488493758975,
+  "rule_redo": "lowest risk threshold >= tau_accept such that >= 60% of val images with risk >= tau_redo have Dice < 0.7, with at least 5 images in the zone",
+  "source": "results/v1/test_per_image.csv (no model run)",
+  "val": {
+    "zones": [
+      {
+        "zone": "accept",
+        "n": 93,
+        "share": 0.62,
+        "failure_rate": 0.03225806451612903,
+        "failure_rate_ci95_wilson": [
+          0.011030412935116203,
+          0.09059533467748004
+        ],
+        "dice": 0.9018524024559118,
+        "share_dice_below_0.5": 0.010752688172043012
+      },
+      {
+        "zone": "review",
+        "n": 41,
+        "share": 0.2733333333333333,
+        "failure_rate": 0.24390243902439024,
+        "failure_rate_ci95_wilson": [
+          0.13824855751022433,
+          0.39343630654458195
+        ],
+        "dice": 0.792146477143318,
+        "share_dice_below_0.5": 0.024390243902439025
+      },
+      {
+        "zone": "redo",
+        "n": 16,
+        "share": 0.10666666666666667,
+        "failure_rate": 0.625,
+        "failure_rate_ci95_wilson": [
+          0.3864064709793481,
+          0.815190174452472
+        ],
+        "dice": 0.5644091439303103,
+        "share_dice_below_0.5": 0.5
+      }
+    ],
+    "human_load": {
+      "look_share (review)": 0.2733333333333333,
+      "redo_share": 0.10666666666666667,
+      "automatic_share (accept)": 0.62
+    }
+  },
+  "test": {
+    "n_images": 150,
+    "n_failures": 23,
+    "zones": [
+      {
+        "zone": "accept",
+        "n": 93,
+        "share": 0.62,
+        "failure_rate": 0.043010752688172046,
+        "failure_rate_ci95_wilson": [
+          0.016850881320861148,
+          0.10542714795581334
+        ],
+        "dice": 0.9129436738638301,
+        "share_dice_below_0.5": 0.021505376344086023,
+        "failures": 4,
+        "good_masks": 89,
+        "iou": 0.8522262084966348,
+        "hd95": 19.017058849977886
+      },
+      {
+        "zone": "review",
+        "n": 43,
+        "share": 0.2866666666666667,
+        "failure_rate": 0.23255813953488372,
+        "failure_rate_ci95_wilson": [
+          0.1315353846924483,
+          0.37744808299439414
+        ],
+        "dice": 0.7821221643763242,
+        "share_dice_below_0.5": 0.06976744186046512,
+        "failures": 10,
+        "good_masks": 33,
+        "iou": 0.6648750753515347,
+        "hd95": 41.401259647120185
+      },
+      {
+        "zone": "redo",
+        "n": 14,
+        "share": 0.09333333333333334,
+        "failure_rate": 0.6428571428571429,
+        "failure_rate_ci95_wilson": [
+          0.3876400468214042,
+          0.8365550926279727
+        ],
+        "dice": 0.5178042746725139,
+        "share_dice_below_0.5": 0.42857142857142855,
+        "failures": 9,
+        "good_masks": 5,
+        "iou": 0.39352376952865076,
+        "hd95": 91.5285983087932
+      }
+    ],
+    "human_load": {
+      "automatic (accept)": 0.62,
+      "quick look (review)": 0.2866666666666667,
+      "full redo": 0.09333333333333334
+    },
+    "failures_in_redo_share": 0.391304347826087
+  }
+}

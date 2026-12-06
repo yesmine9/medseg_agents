@@ -30,3 +30,12 @@ def test_three_zones_in_graph_status_unchanged():
 def test_frozen_config_has_ordered_zones():
     cfg = load_critic_cfg()
     assert cfg["tau_risk"] < cfg["tau_redo"] < 1 and cfg["zones"]["version"] == "v1.1"
+
+
+def test_v1_1_eval_guards():
+    import pytest
+    from scripts.eval_v1_1 import main
+    with pytest.raises(SystemExit, match="confirmed"):
+        main([])
+    with pytest.raises(SystemExit, match="evaluated once"):
+        main(["--confirmed-v1-1"])

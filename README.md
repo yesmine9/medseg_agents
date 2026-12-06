@@ -72,6 +72,28 @@ Threshold tau = 0.108 (v1, fixed on validation). B3 (agents without critic) prod
 <!-- END:v1-val-table -->
 </details>
 
+### v1.1: three-zone triage (added after the v1 test run)
+<!-- BEGIN:v1-1-zones -->
+> v1 (single threshold) was evaluated first; the two-zone rule was added afterwards, with thresholds set on validation. v1 numbers above are unchanged.
+
+Zones: accept if risk < 0.108 (v1 threshold), redo if risk >= 0.435, review in between.
+
+| Zone | Val N (share) | Val failure rate | Val Dice | Test N (share) | Test failure rate [Wilson 95% CI] | Test Dice |
+|---|---|---|---|---|---|---|
+| accept | 93 (62%) | 3.2% | 0.902 | 93 (62%) | 4.3% [2%, 11%] | 0.913 |
+| review | 41 (27%) | 24.4% | 0.792 | 43 (29%) | 23.3% [13%, 38%] | 0.782 |
+| redo | 16 (11%) | 62.5% | 0.564 | 14 (9%) | 64.3% [39%, 84%] | 0.518 |
+
+Human load on test: 29% of images need a quick look, 9% a full redo, 62% are automatic. The redo zone holds 9 of the 23 test failures. The redo threshold is unstable on validation (bootstrap), so the review / redo split is a pragmatic triage, not a precise estimate.
+<!-- END:v1-1-zones -->
+
+![Three zones on validation](docs/figures/zones_val.png)
+
+Selective-prediction metrics (AURC, AUROC at several failure definitions, operating points at 50-90% coverage):
+validation in `results/selective_val.json` (used to decide), test in `results/v1_1/selective_test.json`
+(reported only). On validation the frozen signal has the lowest AURC; on test it is statistically tied with
+entropy, flip inconsistency and the hand-set risk, and only the number of components is clearly worse.
+
 ### Negative results (kept on purpose)
 <!-- BEGIN:v1-negative -->
 | Validation (150 images) | Dice |
