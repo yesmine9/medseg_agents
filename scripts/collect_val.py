@@ -1,8 +1,8 @@
 """Run every validation image through the agent graph once and cache everything needed for calibration.
 
 Each image goes through all 3 attempts (tau forced to -1, so nothing is accepted early). For each attempt we
-store the critic features and the Dice / IoU / HD95 against the ground truth. We also store B2
-(fixed preprocessing + U-Net) and the ground-truth polyp area. The ground truth is used ONLY here, after the
+store the critic features and the Dice / IoU / HD95 against the ground truth. We also store B1 (direct
+segmenter call), B2 (fixed preprocessing + U-Net) and the ground-truth polyp area. The ground truth is used ONLY here, after the
 graph has returned: it never enters the agent state.
 
 Outputs (scratch, git-ignored):
@@ -50,9 +50,12 @@ def collect(split: str, out_prefix: str):
             att_rows.append({"stem": stem, "attempt": a["attempt"], "strategy": a["strategy"],
                              **a["features"], **metrics(a["mask"], gt)})
             masks[f"{stem}__a{a['attempt']}"] = np.packbits(a["mask"])
+        b1 = seg.segment(img)[0]                                   # B1: U-Net alone, direct call
+        masks[f"{stem}__b1"] = np.packbits(b1)
         b2 = seg.segment(apply_pipeline(img, FIXED_PIPELINE))[0]
         masks[f"{stem}__b2"] = np.packbits(b2)
         img_rows.append({"stem": stem, "gt_area_frac": float(gt.mean()),
+                         "b1_equals_attempt0": bool(np.array_equal(b1, out["attempts"][0]["mask"])),
                          **{f"b2_{k}": v for k, v in metrics(b2, gt).items()}})
         if (i + 1) % 25 == 0:
             print(f"{i + 1}/{len(ds)}", flush=True)
