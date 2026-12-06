@@ -1,0 +1,1575 @@
+{
+  "split": "val",
+  "n_images": 150,
+  "loss": "1 - Dice",
+  "signals": {
+    "frozen critic (unc_ratio)": {
+      "aurc": {
+        "aurc": {
+          "value": 0.08665755018979024,
+          "ci95": [
+            0.07244734776297579,
+            0.10461079781328494
+          ]
+        },
+        "aurc_oracle": {
+          "value": 0.06622361024582259,
+          "ci95": [
+            0.05753901798906416,
+            0.07664031310948856
+          ]
+        },
+        "aurc_random": {
+          "value": 0.1641278313722614,
+          "ci95": [
+            0.13902050585274217,
+            0.19307625926122732
+          ]
+        },
+        "excess_aurc_vs_oracle": {
+          "value": 0.020433939943967652,
+          "ci95": [
+            0.012526145226666782,
+            0.03151018073575476
+          ]
+        },
+        "gain_vs_random": {
+          "value": 0.07747028118247115,
+          "ci95": [
+            0.05929542658298978,
+            0.09691178565041683
+          ]
+        },
+        "normalized_gain": {
+          "value": 0.791286425560976,
+          "ci95": [
+            0.6921227804544179,
+            0.8672838740483798
+          ]
+        }
+      },
+      "auroc": {
+        "dice<0.5": {
+          "n_failures": 10,
+          "value": 0.9257142857142857,
+          "ci95": [
+            0.793960289514867,
+            0.9982406424850472
+          ]
+        },
+        "dice<0.6": {
+          "n_failures": 13,
+          "value": 0.8966872543514879,
+          "ci95": [
+            0.7959214355788097,
+            0.9784211202466598
+          ]
+        },
+        "dice<0.7": {
+          "n_failures": 23,
+          "value": 0.8640876412187607,
+          "ci95": [
+            0.775403442383736,
+            0.93538903944595
+          ]
+        },
+        "dice<0.8": {
+          "n_failures": 36,
+          "value": 0.8230994152046783,
+          "ci95": [
+            0.7397723354217881,
+            0.8936719672571122
+          ]
+        }
+      },
+      "operating_points": [
+        {
+          "target_coverage": 0.5,
+          "tau": 0.07684856022165971,
+          "coverage": 0.5,
+          "dice_accepted": 0.9141474908897413,
+          "failures_detected": 21,
+          "failures_missed": 2,
+          "escalation_rate": 0.5,
+          "false_alarm_rate": 0.4251968503937008,
+          "failure_rate_accepted": 0.02666666666666667,
+          "dice_accepted_ci95": [
+            0.8855934181817849,
+            0.9363599401285478
+          ],
+          "failures_detected_ci95": [
+            13.0,
+            29.0
+          ],
+          "failures_missed_ci95": [
+            0.0,
+            5.0
+          ],
+          "false_alarm_rate_ci95": [
+            0.3865546218487395,
+            0.4666666666666667
+          ]
+        },
+        {
+          "target_coverage": 0.62,
+          "tau": 0.10812795891125393,
+          "coverage": 0.62,
+          "dice_accepted": 0.9018524024559118,
+          "failures_detected": 20,
+          "failures_missed": 3,
+          "escalation_rate": 0.38,
+          "false_alarm_rate": 0.29133858267716534,
+          "failure_rate_accepted": 0.03225806451612903,
+          "dice_accepted_ci95": [
+            0.8747965744864801,
+            0.9221389657341517
+          ],
+          "failures_detected_ci95": [
+            12.0,
+            27.0
+          ],
+          "failures_missed_ci95": [
+            0.0,
+            9.0
+          ],
+          "false_alarm_rate_ci95": [
+            0.25806451612903225,
+            0.3407449494949495
+          ]
+        },
+        {
+          "target_coverage": 0.7,
+          "tau": 0.1301249391896216,
+          "coverage": 0.7,
+          "dice_accepted": 0.8908386898999727,
+          "failures_detected": 17,
+          "failures_missed": 6,
+          "escalation_rate": 0.3,
+          "false_alarm_rate": 0.2204724409448819,
+          "failure_rate_accepted": 0.05714285714285714,
+          "dice_accepted_ci95": [
+            0.8680761039864919,
+            0.9117212191208882
+          ],
+          "failures_detected_ci95": [
+            11.0,
+            24.0
+          ],
+          "failures_missed_ci95": [
+            1.0,
+            11.0
+          ],
+          "false_alarm_rate_ci95": [
+            0.17355371900826447,
+            0.26356589147286824
+          ]
+        },
+        {
+          "target_coverage": 0.8,
+          "tau": 0.20394902098928994,
+          "coverage": 0.8,
+          "dice_accepted": 0.8808994901729342,
+          "failures_detected": 15,
+          "failures_missed": 8,
+          "escalation_rate": 0.2,
+          "false_alarm_rate": 0.11811023622047244,
+          "failure_rate_accepted": 0.06666666666666667,
+          "dice_accepted_ci95": [
+            0.8577820032225815,
+            0.9014685147827968
+          ],
+          "failures_detected_ci95": [
+            9.0,
+            21.0
+          ],
+          "failures_missed_ci95": [
+            3.0,
+            14.0
+          ],
+          "false_alarm_rate_ci95": [
+            0.07998412698412699,
+            0.16129652605459052
+          ]
+        },
+        {
+          "target_coverage": 0.9,
+          "tau": 0.43807556132323466,
+          "coverage": 0.9,
+          "dice_accepted": 0.8670510702435481,
+          "failures_detected": 10,
+          "failures_missed": 13,
+          "escalation_rate": 0.1,
+          "false_alarm_rate": 0.03937007874015748,
+          "failure_rate_accepted": 0.0962962962962963,
+          "dice_accepted_ci95": [
+            0.8441727068971712,
+            0.8872493026728597
+          ],
+          "failures_detected_ci95": [
+            5.975000000000001,
+            14.0
+          ],
+          "failures_missed_ci95": [
+            7.0,
+            21.0
+          ],
+          "false_alarm_rate_ci95": [
+            0.008403361344537815,
+            0.07874015748031496
+          ]
+        }
+      ],
+      "aurc_minus_frozen": {
+        "value": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "uncertain_ratio": {
+      "aurc": {
+        "aurc": {
+          "value": 0.08756842768015502,
+          "ci95": [
+            0.07263948626180121,
+            0.10670941386636748
+          ]
+        },
+        "aurc_oracle": {
+          "value": 0.06622361024582259,
+          "ci95": [
+            0.05753901798906416,
+            0.07664031310948856
+          ]
+        },
+        "aurc_random": {
+          "value": 0.1641278313722614,
+          "ci95": [
+            0.13902050585274217,
+            0.19307625926122732
+          ]
+        },
+        "excess_aurc_vs_oracle": {
+          "value": 0.021344817434332433,
+          "ci95": [
+            0.012443252715976497,
+            0.03381718885063096
+          ]
+        },
+        "gain_vs_random": {
+          "value": 0.07655940369210637,
+          "ci95": [
+            0.05793748684061166,
+            0.09598250096994551
+          ]
+        },
+        "normalized_gain": {
+          "value": 0.7819826643963943,
+          "ci95": [
+            0.6664133643523756,
+            0.8693186756460337
+          ]
+        }
+      },
+      "auroc": {
+        "dice<0.5": {
+          "n_failures": 10,
+          "value": 0.9142857142857143,
+          "ci95": [
+            0.7721892174019834,
+            0.9941296523514572
+          ]
+        },
+        "dice<0.6": {
+          "n_failures": 13,
+          "value": 0.8966872543514879,
+          "ci95": [
+            0.7880178158192656,
+            0.9730707070707071
+          ]
+        },
+        "dice<0.7": {
+          "n_failures": 23,
+          "value": 0.8575830195138651,
+          "ci95": [
+            0.7581687430786268,
+            0.9358880515715455
+          ]
+        },
+        "dice<0.8": {
+          "n_failures": 36,
+          "value": 0.814327485380117,
+          "ci95": [
+            0.7276432252994752,
+            0.890279681304022
+          ]
+        }
+      },
+      "operating_points": [
+        {
+          "target_coverage": 0.5,
+          "tau": 0.16948412408451416,
+          "coverage": 0.5,
+          "dice_accepted": 0.914023003108317,
+          "failures_detected": 20,
+          "failures_missed": 3,
+          "escalation_rate": 0.5,
+          "false_alarm_rate": 0.4330708661417323,
+          "failure_rate_accepted": 0.04,
+          "dice_accepted_ci95": [
+            0.8844139472211747,
+            0.9358460961366102
+          ],
+          "failures_detected_ci95": [
+            12.0,
+            28.0
+          ],
+          "failures_missed_ci95": [
+            0.0,
+            7.0
+          ],
+          "false_alarm_rate_ci95": [
+            0.39316239316239315,
+            0.4740740740740741
+          ]
+        },
+        {
+          "target_coverage": 0.62,
+          "tau": 0.2103460620029192,
+          "coverage": 0.62,
+          "dice_accepted": 0.8994267096992464,
+          "failures_detected": 19,
+          "failures_missed": 4,
+          "escalation_rate": 0.38,
+          "false_alarm_rate": 0.2992125984251969,
+          "failure_rate_accepted": 0.043010752688172046,
+          "dice_accepted_ci95": [
+            0.8772332401462699,
+            0.9220242823086386
+          ],
+          "failures_detected_ci95": [
+            12.0,
+            27.0
+          ],
+          "failures_missed_ci95": [
+            1.0,
+            8.0
+          ],
+          "false_alarm_rate_ci95": [
+            0.2540983606557377,
+            0.34108527131782945
+          ]
+        },
+        {
+          "target_coverage": 0.7,
+          "tau": 0.24386171695390546,
+          "coverage": 0.7,
+          "dice_accepted": 0.895235711414505,
+          "failures_detected": 18,
+          "failures_missed": 5,
+          "escalation_rate": 0.3,
+          "false_alarm_rate": 0.2125984251968504,
+          "failure_rate_accepted": 0.047619047619047616,
+          "dice_accepted_ci95": [
+            0.8708559768017604,
+            0.9139774635531281
+          ],
+          "failures_detected_ci95": [
+            11.0,
+            25.0
+          ],
+          "failures_missed_ci95": [
+            1.0,
+            10.0
+          ],
+          "false_alarm_rate_ci95": [
+            0.1707007027697396,
+            0.25735851158645273
+          ]
+        },
+        {
+          "target_coverage": 0.8,
+          "tau": 0.3418347812575355,
+          "coverage": 0.8,
+          "dice_accepted": 0.8823832996978459,
+          "failures_detected": 16,
+          "failures_missed": 7,
+          "escalation_rate": 0.2,
+          "false_alarm_rate": 0.11023622047244094,
+          "failure_rate_accepted": 0.058333333333333334,
+          "dice_accepted_ci95": [
+            0.8590270265607123,
+            0.9019759716520115
+          ],
+          "failures_detected_ci95": [
+            10.0,
+            22.0
+          ],
+          "failures_missed_ci95": [
+            2.0,
+            14.0
+          ],
+          "false_alarm_rate_ci95": [
+            0.07377049180327869,
+            0.15873917748917743
+          ]
+        },
+        {
+          "target_coverage": 0.9,
+          "tau": 0.5744394775645456,
+          "coverage": 0.9,
+          "dice_accepted": 0.8647394802462016,
+          "failures_detected": 9,
+          "failures_missed": 14,
+          "escalation_rate": 0.1,
+          "false_alarm_rate": 0.047244094488188976,
+          "failure_rate_accepted": 0.1037037037037037,
+          "dice_accepted_ci95": [
+            0.8421234465862564,
+            0.8873972145391141
+          ],
+          "failures_detected_ci95": [
+            5.0,
+            14.0
+          ],
+          "failures_missed_ci95": [
+            7.0,
+            21.0
+          ],
+          "false_alarm_rate_ci95": [
+            0.0163901106224177,
+            0.08
+          ]
+        }
+      ],
+      "aurc_minus_frozen": {
+        "value": 0.0009108774903647809,
+        "ci95": [
+          -0.0018309534130524115,
+          0.003944874432570722
+        ]
+      }
+    },
+    "entropy_fg": {
+      "aurc": {
+        "aurc": {
+          "value": 0.09686454603374366,
+          "ci95": [
+            0.07831356898857966,
+            0.12087560722755973
+          ]
+        },
+        "aurc_oracle": {
+          "value": 0.06622361024582259,
+          "ci95": [
+            0.05753901798906416,
+            0.07664031310948856
+          ]
+        },
+        "aurc_random": {
+          "value": 0.1641278313722614,
+          "ci95": [
+            0.13902050585274217,
+            0.19307625926122732
+          ]
+        },
+        "excess_aurc_vs_oracle": {
+          "value": 0.03064093578792107,
+          "ci95": [
+            0.016970733816862323,
+            0.04914587959800709
+          ]
+        },
+        "gain_vs_random": {
+          "value": 0.06726328533851773,
+          "ci95": [
+            0.04650902091118407,
+            0.08806403440733011
+          ]
+        },
+        "normalized_gain": {
+          "value": 0.6870315147255018,
+          "ci95": [
+            0.5176409193093285,
+            0.8234452355287671
+          ]
+        }
+      },
+      "auroc": {
+        "dice<0.5": {
+          "n_failures": 10,
+          "value": 0.8971428571428571,
+          "ci95": [
+            0.7278443234267703,
+            0.989010989010989
+          ]
+        },
+        "dice<0.6": {
+          "n_failures": 13,
+          "value": 0.8540145985401459,
+          "ci95": [
+            0.7199472025216705,
+            0.9595559051257638
+          ]
+        },
+        "dice<0.7": {
+          "n_failures": 23,
+          "value": 0.8305374871619309,
+          "ci95": [
+            0.7301997663512305,
+            0.9163411596119929
+          ]
+        },
+        "dice<0.8": {
+          "n_failures": 36,
+          "value": 0.767056530214425,
+          "ci95": [
+            0.671875,
+            0.8557455432063582
+          ]
+        }
+      },
+      "operating_points": [
+        {
+          "target_coverage": 0.5,
+          "tau": 0.14385557174682617,
+          "coverage": 0.5,
+          "dice_accepted": 0.9026395811959697,
+          "failures_detected": 20,
+          "failures_missed": 3,
+          "escalation_rate": 0.5,
+          "false_alarm_rate": 0.4330708661417323,
+          "failure_rate_accepted": 0.04,
+          "dice_accepted_ci95": [
+            0.8740641405976987,
+            0.9266804359403482
+          ],
+          "failures_detected_ci95": [
+            12.0,
+            28.0
+          ],
+          "failures_missed_ci95": [
+            0.0,
+            7.0
+          ],
+          "false_alarm_rate_ci95": [
+            0.39669421487603307,
+            0.47619047619047616
+          ]
+        },
+        {
+          "target_coverage": 0.62,
+          "tau": 0.17749571055173874,
+          "coverage": 0.62,
+          "dice_accepted": 0.8932502724173488,
+          "failures_detected": 19,
+          "failures_missed": 4,
+          "escalation_rate": 0.38,
+          "false_alarm_rate": 0.2992125984251969,
+          "failure_rate_accepted": 0.043010752688172046,
+          "dice_accepted_ci95": [
+            0.8665416196964534,
+            0.9153068529783707
+          ],
+          "failures_detected_ci95": [
+            11.0,
+            26.0
+          ],
+          "failures_missed_ci95": [
+            1.0,
+            9.0
+          ],
+          "false_alarm_rate_ci95": [
+            0.26228532396565185,
+            0.34783413848631234
+          ]
+        },
+        {
+          "target_coverage": 0.7,
+          "tau": 0.20243916660547256,
+          "coverage": 0.7,
+          "dice_accepted": 0.8843597038282723,
+          "failures_detected": 16,
+          "failures_missed": 7,
+          "escalation_rate": 0.3,
+          "false_alarm_rate": 0.2283464566929134,
+          "failure_rate_accepted": 0.06666666666666667,
+          "dice_accepted_ci95": [
+            0.8617487526510526,
+            0.9070236852467697
+          ],
+          "failures_detected_ci95": [
+            10.0,
+            24.0
+          ],
+          "failures_missed_ci95": [
+            2.0,
+            12.0
+          ],
+          "false_alarm_rate_ci95": [
+            0.18331521739130432,
+            0.2706927201725242
+          ]
+        },
+        {
+          "target_coverage": 0.8,
+          "tau": 0.2359275445342064,
+          "coverage": 0.8,
+          "dice_accepted": 0.8786977312409314,
+          "failures_detected": 14,
+          "failures_missed": 9,
+          "escalation_rate": 0.2,
+          "false_alarm_rate": 0.12598425196850394,
+          "failure_rate_accepted": 0.075,
+          "dice_accepted_ci95": [
+            0.8546034197777878,
+            0.8991936989838407
+          ],
+          "failures_detected_ci95": [
+            8.0,
+            20.0
+          ],
+          "failures_missed_ci95": [
+            4.0,
+            15.0
+          ],
+          "false_alarm_rate_ci95": [
+            0.08770885547201336,
+            0.17057594476744167
+          ]
+        },
+        {
+          "target_coverage": 0.9,
+          "tau": 0.28726309537887573,
+          "coverage": 0.9,
+          "dice_accepted": 0.8665325546271127,
+          "failures_detected": 10,
+          "failures_missed": 13,
+          "escalation_rate": 0.1,
+          "false_alarm_rate": 0.03937007874015748,
+          "failure_rate_accepted": 0.0962962962962963,
+          "dice_accepted_ci95": [
+            0.83992290723141,
+            0.8859786445657218
+          ],
+          "failures_detected_ci95": [
+            5.0,
+            14.0
+          ],
+          "failures_missed_ci95": [
+            7.0,
+            21.0
+          ],
+          "false_alarm_rate_ci95": [
+            0.016260162601626018,
+            0.07751937984496124
+          ]
+        }
+      ],
+      "aurc_minus_frozen": {
+        "value": 0.010206995843953418,
+        "ci95": [
+          0.002283099852998774,
+          0.01975585509144681
+        ]
+      }
+    },
+    "std_mean_fg": {
+      "aurc": {
+        "aurc": {
+          "value": 0.09635824548351297,
+          "ci95": [
+            0.07956752587583538,
+            0.11807898743253445
+          ]
+        },
+        "aurc_oracle": {
+          "value": 0.06622361024582259,
+          "ci95": [
+            0.05753901798906416,
+            0.07664031310948856
+          ]
+        },
+        "aurc_random": {
+          "value": 0.1641278313722614,
+          "ci95": [
+            0.13902050585274217,
+            0.19307625926122732
+          ]
+        },
+        "excess_aurc_vs_oracle": {
+          "value": 0.030134635237690388,
+          "ci95": [
+            0.018788269532942138,
+            0.04591103913028213
+          ]
+        },
+        "gain_vs_random": {
+          "value": 0.06776958588874842,
+          "ci95": [
+            0.04855378266573808,
+            0.08782826741393464
+          ]
+        },
+        "normalized_gain": {
+          "value": 0.6922029010498649,
+          "ci95": [
+            0.5486840692590258,
+            0.8037444776891491
+          ]
+        }
+      },
+      "auroc": {
+        "dice<0.5": {
+          "n_failures": 10,
+          "value": 0.9007142857142857,
+          "ci95": [
+            0.7541031778059177,
+            0.9832789885866926
+          ]
+        },
+        "dice<0.6": {
+          "n_failures": 13,
+          "value": 0.8405390230207749,
+          "ci95": [
+            0.715511400224057,
+            0.9511666344922532
+          ]
+        },
+        "dice<0.7": {
+          "n_failures": 23,
+          "value": 0.8165011982197877,
+          "ci95": [
+            0.7151568360655738,
+            0.9054587350656447
+          ]
+        },
+        "dice<0.8": {
+          "n_failures": 36,
+          "value": 0.7634015594541911,
+          "ci95": [
+            0.6664338656838656,
+            0.8526959128003919
+          ]
+        }
+      },
+      "operating_points": [
+        {
+          "target_coverage": 0.5,
+          "tau": 0.04351258650422096,
+          "coverage": 0.5,
+          "dice_accepted": 0.9032251201080264,
+          "failures_detected": 20,
+          "failures_missed": 3,
+          "escalation_rate": 0.5,
+          "false_alarm_rate": 0.4330708661417323,
+          "failure_rate_accepted": 0.04,
+          "dice_accepted_ci95": [
+            0.8732004467924759,
+            0.9274416246783841
+          ],
+          "failures_detected_ci95": [
+            13.0,
+            28.0
+          ],
+          "failures_missed_ci95": [
+            0.0,
+            7.0
+          ],
+          "false_alarm_rate_ci95": [
+            0.39655172413793105,
+            0.47368421052631576
+          ]
+        },
+        {
+          "target_coverage": 0.62,
+          "tau": 0.051497168838977814,
+          "coverage": 0.62,
+          "dice_accepted": 0.8891304623968332,
+          "failures_detected": 17,
+          "failures_missed": 6,
+          "escalation_rate": 0.38,
+          "false_alarm_rate": 0.31496062992125984,
+          "failure_rate_accepted": 0.06451612903225806,
+          "dice_accepted_ci95": [
+            0.8613806785485577,
+            0.9127303747061526
+          ],
+          "failures_detected_ci95": [
+            10.0,
+            24.0
+          ],
+          "failures_missed_ci95": [
+            2.0,
+            11.0
+          ],
+          "false_alarm_rate_ci95": [
+            0.2786885245901639,
+            0.35877862595419846
+          ]
+        },
+        {
+          "target_coverage": 0.7,
+          "tau": 0.05849750153720379,
+          "coverage": 0.7,
+          "dice_accepted": 0.8787891714289777,
+          "failures_detected": 14,
+          "failures_missed": 9,
+          "escalation_rate": 0.3,
+          "false_alarm_rate": 0.2440944881889764,
+          "failure_rate_accepted": 0.08571428571428572,
+          "dice_accepted_ci95": [
+            0.8550011082498825,
+            0.9030048078106752
+          ],
+          "failures_detected_ci95": [
+            8.0,
+            22.0
+          ],
+          "failures_missed_ci95": [
+            3.0,
+            14.0
+          ],
+          "false_alarm_rate_ci95": [
+            0.2,
+            0.2846153846153846
+          ]
+        },
+        {
+          "target_coverage": 0.8,
+          "tau": 0.0768197663128376,
+          "coverage": 0.8,
+          "dice_accepted": 0.8774182606254133,
+          "failures_detected": 14,
+          "failures_missed": 9,
+          "escalation_rate": 0.2,
+          "false_alarm_rate": 0.12598425196850394,
+          "failure_rate_accepted": 0.075,
+          "dice_accepted_ci95": [
+            0.8539633008667356,
+            0.8968189903412854
+          ],
+          "failures_detected_ci95": [
+            7.0,
+            20.0
+          ],
+          "failures_missed_ci95": [
+            4.0,
+            15.0
+          ],
+          "false_alarm_rate_ci95": [
+            0.08331611570247933,
+            0.17557251908396945
+          ]
+        },
+        {
+          "target_coverage": 0.9,
+          "tau": 0.09708577021956444,
+          "coverage": 0.9,
+          "dice_accepted": 0.8641325738596567,
+          "failures_detected": 10,
+          "failures_missed": 13,
+          "escalation_rate": 0.1,
+          "false_alarm_rate": 0.03937007874015748,
+          "failure_rate_accepted": 0.0962962962962963,
+          "dice_accepted_ci95": [
+            0.8396129001103771,
+            0.8861229709380251
+          ],
+          "failures_detected_ci95": [
+            6.0,
+            14.0
+          ],
+          "failures_missed_ci95": [
+            6.0,
+            21.0
+          ],
+          "false_alarm_rate_ci95": [
+            0.016260162601626018,
+            0.07692307692307693
+          ]
+        }
+      ],
+      "aurc_minus_frozen": {
+        "value": 0.009700695293722736,
+        "ci95": [
+          0.00341410668410082,
+          0.01696091383203708
+        ]
+      }
+    },
+    "flip inconsistency (1 - flip Dice)": {
+      "aurc": {
+        "aurc": {
+          "value": 0.09732942319311572,
+          "ci95": [
+            0.08041158853740857,
+            0.11916887497590592
+          ]
+        },
+        "aurc_oracle": {
+          "value": 0.06622361024582259,
+          "ci95": [
+            0.05753901798906416,
+            0.07664031310948856
+          ]
+        },
+        "aurc_random": {
+          "value": 0.1641278313722614,
+          "ci95": [
+            0.13902050585274217,
+            0.19307625926122732
+          ]
+        },
+        "excess_aurc_vs_oracle": {
+          "value": 0.03110581294729313,
+          "ci95": [
+            0.019227578798233006,
+            0.04707153742069015
+          ]
+        },
+        "gain_vs_random": {
+          "value": 0.06679840817914567,
+          "ci95": [
+            0.047778705105248884,
+            0.08777833470915858
+          ]
+        },
+        "normalized_gain": {
+          "value": 0.6822832295747351,
+          "ci95": [
+            0.5340837418918523,
+            0.8002016685068706
+          ]
+        }
+      },
+      "auroc": {
+        "dice<0.5": {
+          "n_failures": 10,
+          "value": 0.8964285714285715,
+          "ci95": [
+            0.7341549295774648,
+            0.991008991008991
+          ]
+        },
+        "dice<0.6": {
+          "n_failures": 13,
+          "value": 0.8540145985401459,
+          "ci95": [
+            0.7254103811841038,
+            0.9577326604554866
+          ]
+        },
+        "dice<0.7": {
+          "n_failures": 23,
+          "value": 0.8250599109893872,
+          "ci95": [
+            0.7182755471591622,
+            0.9150651851851852
+          ]
+        },
+        "dice<0.8": {
+          "n_failures": 36,
+          "value": 0.7643762183235867,
+          "ci95": [
+            0.6675689636948061,
+            0.8561696114131602
+          ]
+        }
+      },
+      "operating_points": [
+        {
+          "target_coverage": 0.5,
+          "tau": 0.06604872445239718,
+          "coverage": 0.5,
+          "dice_accepted": 0.8999162330785485,
+          "failures_detected": 20,
+          "failures_missed": 3,
+          "escalation_rate": 0.5,
+          "false_alarm_rate": 0.4330708661417323,
+          "failure_rate_accepted": 0.04,
+          "dice_accepted_ci95": [
+            0.8729700924776568,
+            0.92280685785445
+          ],
+          "failures_detected_ci95": [
+            12.0,
+            28.0
+          ],
+          "failures_missed_ci95": [
+            0.0,
+            7.0
+          ],
+          "false_alarm_rate_ci95": [
+            0.39344262295081966,
+            0.4728682170542636
+          ]
+        },
+        {
+          "target_coverage": 0.62,
+          "tau": 0.0896354441241703,
+          "coverage": 0.62,
+          "dice_accepted": 0.8933476227967084,
+          "failures_detected": 19,
+          "failures_missed": 4,
+          "escalation_rate": 0.38,
+          "false_alarm_rate": 0.2992125984251969,
+          "failure_rate_accepted": 0.043010752688172046,
+          "dice_accepted_ci95": [
+            0.8674232758463073,
+            0.9146975896711004
+          ],
+          "failures_detected_ci95": [
+            12.0,
+            26.0
+          ],
+          "failures_missed_ci95": [
+            1.0,
+            9.024999999999864
+          ],
+          "false_alarm_rate_ci95": [
+            0.26548672566371684,
+            0.3461614173228346
+          ]
+        },
+        {
+          "target_coverage": 0.7,
+          "tau": 0.10765944149327883,
+          "coverage": 0.7,
+          "dice_accepted": 0.8853950030770636,
+          "failures_detected": 16,
+          "failures_missed": 7,
+          "escalation_rate": 0.3,
+          "false_alarm_rate": 0.2283464566929134,
+          "failure_rate_accepted": 0.06666666666666667,
+          "dice_accepted_ci95": [
+            0.8594870086488705,
+            0.9076315668973322
+          ],
+          "failures_detected_ci95": [
+            10.0,
+            23.0
+          ],
+          "failures_missed_ci95": [
+            2.0,
+            13.0
+          ],
+          "false_alarm_rate_ci95": [
+            0.1885245901639344,
+            0.2713205980066445
+          ]
+        },
+        {
+          "target_coverage": 0.8,
+          "tau": 0.13930392990711948,
+          "coverage": 0.8,
+          "dice_accepted": 0.8715899239686988,
+          "failures_detected": 12,
+          "failures_missed": 11,
+          "escalation_rate": 0.2,
+          "false_alarm_rate": 0.14173228346456693,
+          "failure_rate_accepted": 0.09166666666666666,
+          "dice_accepted_ci95": [
+            0.8486309176300232,
+            0.8947237521942829
+          ],
+          "failures_detected_ci95": [
+            7.0,
+            19.0
+          ],
+          "failures_missed_ci95": [
+            5.0,
+            17.0
+          ],
+          "false_alarm_rate_ci95": [
+            0.09523809523809523,
+            0.17777777777777778
+          ]
+        },
+        {
+          "target_coverage": 0.9,
+          "tau": 0.20233925960904092,
+          "coverage": 0.9,
+          "dice_accepted": 0.8675440065354781,
+          "failures_detected": 10,
+          "failures_missed": 13,
+          "escalation_rate": 0.1,
+          "false_alarm_rate": 0.03937007874015748,
+          "failure_rate_accepted": 0.0962962962962963,
+          "dice_accepted_ci95": [
+            0.8431528234877612,
+            0.88773690075974
+          ],
+          "failures_detected_ci95": [
+            6.0,
+            14.0
+          ],
+          "failures_missed_ci95": [
+            6.0,
+            20.024999999999864
+          ],
+          "false_alarm_rate_ci95": [
+            0.015625,
+            0.07693798449612395
+          ]
+        }
+      ],
+      "aurc_minus_frozen": {
+        "value": 0.010671873003325477,
+        "ci95": [
+          0.0038022895148186477,
+          0.01937635678618732
+        ]
+      }
+    },
+    "n_components": {
+      "aurc": {
+        "aurc": {
+          "value": 0.11767499447360247,
+          "ci95": [
+            0.10199625971501408,
+            0.1645326199368386
+          ]
+        },
+        "aurc_oracle": {
+          "value": 0.06622361024582259,
+          "ci95": [
+            0.05753901798906416,
+            0.07664031310948856
+          ]
+        },
+        "aurc_random": {
+          "value": 0.1641278313722614,
+          "ci95": [
+            0.13902050585274217,
+            0.19307625926122732
+          ]
+        },
+        "excess_aurc_vs_oracle": {
+          "value": 0.05145138422777988,
+          "ci95": [
+            0.039869792246060805,
+            0.09213352075139392
+          ]
+        },
+        "gain_vs_random": {
+          "value": 0.04645283689865892,
+          "ci95": [
+            0.008532833585266502,
+            0.05941043939586001
+          ]
+        },
+        "normalized_gain": {
+          "value": 0.47447225833774026,
+          "ci95": [
+            0.09645232741371601,
+            0.5755061313303316
+          ]
+        }
+      },
+      "auroc": {
+        "dice<0.5": {
+          "n_failures": 10,
+          "value": 0.6575,
+          "ci95": [
+            0.4405580628984884,
+            0.850897088653188
+          ]
+        },
+        "dice<0.6": {
+          "n_failures": 13,
+          "value": 0.6889387984278496,
+          "ci95": [
+            0.5232160483734225,
+            0.8484881827731091
+          ]
+        },
+        "dice<0.7": {
+          "n_failures": 23,
+          "value": 0.6925710373159877,
+          "ci95": [
+            0.570236711932503,
+            0.8143087224015902
+          ]
+        },
+        "dice<0.8": {
+          "n_failures": 36,
+          "value": 0.660696881091618,
+          "ci95": [
+            0.5617207025350027,
+            0.759898259198882
+          ]
+        }
+      },
+      "operating_points": [
+        {
+          "target_coverage": 0.5,
+          "tau": 1.0,
+          "coverage": 0.0,
+          "dice_accepted": NaN,
+          "failures_detected": 23,
+          "failures_missed": 0,
+          "escalation_rate": 1.0,
+          "false_alarm_rate": 1.0,
+          "failure_rate_accepted": NaN,
+          "dice_accepted_ci95": [
+            0.8468659010141983,
+            0.9080741359645328
+          ],
+          "failures_detected_ci95": [
+            14.0,
+            32.0
+          ],
+          "failures_missed_ci95": [
+            0.0,
+            5.0
+          ],
+          "false_alarm_rate_ci95": [
+            0.46153846153846156,
+            1.0
+          ]
+        },
+        {
+          "target_coverage": 0.62,
+          "tau": 2.0,
+          "coverage": 0.5733333333333334,
+          "dice_accepted": 0.8792804721086788,
+          "failures_detected": 16,
+          "failures_missed": 7,
+          "escalation_rate": 0.4266666666666667,
+          "false_alarm_rate": 0.3779527559055118,
+          "failure_rate_accepted": 0.08139534883720931,
+          "dice_accepted_ci95": [
+            0.8492322777243104,
+            0.9062502003572693
+          ],
+          "failures_detected_ci95": [
+            9.0,
+            25.0
+          ],
+          "failures_missed_ci95": [
+            0.0,
+            12.0
+          ],
+          "false_alarm_rate_ci95": [
+            0.3230708661417323,
+            1.0
+          ]
+        },
+        {
+          "target_coverage": 0.7,
+          "tau": 2.0,
+          "coverage": 0.5733333333333334,
+          "dice_accepted": 0.8792804721086788,
+          "failures_detected": 16,
+          "failures_missed": 7,
+          "escalation_rate": 0.4266666666666667,
+          "false_alarm_rate": 0.3779527559055118,
+          "failure_rate_accepted": 0.08139534883720931,
+          "dice_accepted_ci95": [
+            0.8422351208754605,
+            0.9035295159225537
+          ],
+          "failures_detected_ci95": [
+            8.0,
+            22.0
+          ],
+          "failures_missed_ci95": [
+            3.0,
+            15.0
+          ],
+          "false_alarm_rate_ci95": [
+            0.2396605919333192,
+            0.4252012574920672
+          ]
+        },
+        {
+          "target_coverage": 0.8,
+          "tau": 3.0,
+          "coverage": 0.7133333333333334,
+          "dice_accepted": 0.864496888987231,
+          "failures_detected": 12,
+          "failures_missed": 11,
+          "escalation_rate": 0.2866666666666667,
+          "false_alarm_rate": 0.2440944881889764,
+          "failure_rate_accepted": 0.102803738317757,
+          "dice_accepted_ci95": [
+            0.8369861602238234,
+            0.8884867278484326
+          ],
+          "failures_detected_ci95": [
+            6.0,
+            17.0
+          ],
+          "failures_missed_ci95": [
+            5.0,
+            19.0
+          ],
+          "false_alarm_rate_ci95": [
+            0.14166666666666666,
+            0.2992322834645668
+          ]
+        },
+        {
+          "target_coverage": 0.9,
+          "tau": 5.0,
+          "coverage": 0.8933333333333333,
+          "dice_accepted": 0.8564671733311273,
+          "failures_detected": 7,
+          "failures_missed": 16,
+          "escalation_rate": 0.10666666666666667,
+          "false_alarm_rate": 0.07086614173228346,
+          "failure_rate_accepted": 0.11940298507462686,
+          "dice_accepted_ci95": [
+            0.830571175207422,
+            0.8816885751349076
+          ],
+          "failures_detected_ci95": [
+            3.0,
+            12.0
+          ],
+          "failures_missed_ci95": [
+            8.975000000000001,
+            24.0
+          ],
+          "false_alarm_rate_ci95": [
+            0.047244094488188976,
+            0.16541353383458646
+          ]
+        }
+      ],
+      "aurc_minus_frozen": {
+        "value": 0.03101744428381223,
+        "ci95": [
+          0.02197466612490463,
+          0.06773670778156589
+        ]
+      }
+    },
+    "hand-set risk (week 3)": {
+      "aurc": {
+        "aurc": {
+          "value": 0.09034236562916119,
+          "ci95": [
+            0.07522556104352249,
+            0.10943547133336953
+          ]
+        },
+        "aurc_oracle": {
+          "value": 0.06622361024582259,
+          "ci95": [
+            0.05753901798906416,
+            0.07664031310948856
+          ]
+        },
+        "aurc_random": {
+          "value": 0.1641278313722614,
+          "ci95": [
+            0.13902050585274217,
+            0.19307625926122732
+          ]
+        },
+        "excess_aurc_vs_oracle": {
+          "value": 0.024118755383338603,
+          "ci95": [
+            0.01514514092942329,
+            0.036680393469787825
+          ]
+        },
+        "gain_vs_random": {
+          "value": 0.0737854657431002,
+          "ci95": [
+            0.055320598267389644,
+            0.09297515003974861
+          ]
+        },
+        "normalized_gain": {
+          "value": 0.7536494840994614,
+          "ci95": [
+            0.638347837033634,
+            0.8410939086676815
+          ]
+        }
+      },
+      "auroc": {
+        "dice<0.5": {
+          "n_failures": 10,
+          "value": 0.9028571428571428,
+          "ci95": [
+            0.7632248096730856,
+            0.9841570453057192
+          ]
+        },
+        "dice<0.6": {
+          "n_failures": 13,
+          "value": 0.8714205502526671,
+          "ci95": [
+            0.7579209004024146,
+            0.9640296858526655
+          ]
+        },
+        "dice<0.7": {
+          "n_failures": 23,
+          "value": 0.8473125641903457,
+          "ci95": [
+            0.7515726140250691,
+            0.9284554529671717
+          ]
+        },
+        "dice<0.8": {
+          "n_failures": 36,
+          "value": 0.7955653021442495,
+          "ci95": [
+            0.7080742478253071,
+            0.8753163529037866
+          ]
+        }
+      },
+      "operating_points": [
+        {
+          "target_coverage": 0.5,
+          "tau": 0.20998836926500045,
+          "coverage": 0.5,
+          "dice_accepted": 0.9080935737643866,
+          "failures_detected": 20,
+          "failures_missed": 3,
+          "escalation_rate": 0.5,
+          "false_alarm_rate": 0.4330708661417323,
+          "failure_rate_accepted": 0.04,
+          "dice_accepted_ci95": [
+            0.8773237018799126,
+            0.9313840051756943
+          ],
+          "failures_detected_ci95": [
+            12.0,
+            28.0
+          ],
+          "failures_missed_ci95": [
+            0.0,
+            7.0
+          ],
+          "false_alarm_rate_ci95": [
+            0.39316239316239315,
+            0.4740740740740741
+          ]
+        },
+        {
+          "target_coverage": 0.62,
+          "tau": 0.27992233902933605,
+          "coverage": 0.62,
+          "dice_accepted": 0.893192703733705,
+          "failures_detected": 19,
+          "failures_missed": 4,
+          "escalation_rate": 0.38,
+          "false_alarm_rate": 0.2992125984251969,
+          "failure_rate_accepted": 0.043010752688172046,
+          "dice_accepted_ci95": [
+            0.8676251548923521,
+            0.9167799212300818
+          ],
+          "failures_detected_ci95": [
+            12.0,
+            27.0
+          ],
+          "failures_missed_ci95": [
+            1.0,
+            8.0
+          ],
+          "false_alarm_rate_ci95": [
+            0.25806451612903225,
+            0.34108527131782945
+          ]
+        },
+        {
+          "target_coverage": 0.7,
+          "tau": 0.33669446625722205,
+          "coverage": 0.7,
+          "dice_accepted": 0.8890463377219253,
+          "failures_detected": 18,
+          "failures_missed": 5,
+          "escalation_rate": 0.3,
+          "false_alarm_rate": 0.2125984251968504,
+          "failure_rate_accepted": 0.047619047619047616,
+          "dice_accepted_ci95": [
+            0.8647172419494829,
+            0.9083608182206651
+          ],
+          "failures_detected_ci95": [
+            11.0,
+            24.0
+          ],
+          "failures_missed_ci95": [
+            1.0,
+            11.0
+          ],
+          "false_alarm_rate_ci95": [
+            0.176,
+            0.259868195823348
+          ]
+        },
+        {
+          "target_coverage": 0.8,
+          "tau": 0.4290455209614855,
+          "coverage": 0.8,
+          "dice_accepted": 0.8796966722503851,
+          "failures_detected": 14,
+          "failures_missed": 9,
+          "escalation_rate": 0.2,
+          "false_alarm_rate": 0.12598425196850394,
+          "failure_rate_accepted": 0.075,
+          "dice_accepted_ci95": [
+            0.8587902553944395,
+            0.900116834453613
+          ],
+          "failures_detected_ci95": [
+            9.0,
+            21.0
+          ],
+          "failures_missed_ci95": [
+            3.0,
+            15.0
+          ],
+          "false_alarm_rate_ci95": [
+            0.08130081300813008,
+            0.16666666666666666
+          ]
+        },
+        {
+          "target_coverage": 0.9,
+          "tau": 0.6012829926631321,
+          "coverage": 0.9,
+          "dice_accepted": 0.8631172783565266,
+          "failures_detected": 9,
+          "failures_missed": 14,
+          "escalation_rate": 0.1,
+          "false_alarm_rate": 0.047244094488188976,
+          "failure_rate_accepted": 0.1037037037037037,
+          "dice_accepted_ci95": [
+            0.840044406076579,
+            0.8870526098089053
+          ],
+          "failures_detected_ci95": [
+            5.0,
+            13.0
+          ],
+          "failures_missed_ci95": [
+            7.0,
+            21.0
+          ],
+          "false_alarm_rate_ci95": [
+            0.01639344262295082,
+            0.07874015748031496
+          ]
+        }
+      ],
+      "aurc_minus_frozen": {
+        "value": 0.0036848154393709504,
+        "ci95": [
+          0.000855558152259284,
+          0.006904767350177896
+        ]
+      }
+    }
+  }
+}
