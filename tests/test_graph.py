@@ -49,13 +49,13 @@ def test_escalade_apres_deux_retries():
     assert out["status"] == "needs_human"
     assert out["attempt"] == 2                                   # max 2 re-segmentations
     assert sum("[critic]" in h for h in out["history"]) == 3
-    assert any("[humain]" in h for h in out["history"])
+    assert any("[human]" in h for h in out["history"])
     assert out["final_mask"] is not None                         # l'humain reçoit quand même le meilleur masque
 
 
 def test_retry_puis_accept_via_clahe():
     out = run_one(build_graph(FakeSeg()), _flat(), "c")
-    strategies = [h for h in out["history"] if "[orchestrateur]" in h]
+    strategies = [h for h in out["history"] if "[orchestrator]" in h]
     assert len(strategies) == 3 and "'clahe'" in strategies[-1]
     assert out["status"] == "accepted_after_retry" and out["attempt"] == 2
     assert out["risk"] < 0.15

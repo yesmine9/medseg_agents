@@ -1,17 +1,19 @@
-"""Graphe LangGraph : orchestrateur -> segmentation -> critic -> (accepter | re-segmenter | humain).
+"""LangGraph workflow: orchestrator -> segment -> critic -> (accept | retry | human review) -> finalize -> analysis.
 
-Le segmenteur est injecté (duck typing) : il doit fournir
-  .segment(img)        -> (mask, proba)        proba : float HxW
-  .segment_mc(img, T)  -> (..., std)           std : HxW (dernier élément du tuple)
+The segmenter is injected (duck typing). It must provide
+  .segment(img)        -> (mask, proba)            proba: float HxW
+  .segment_mc(img, T)  -> (mask, mean_p, std)      std is the LAST element (HxW); mean_p may be None
+The ground truth never enters the state.
 """
 import cv2
 import numpy as np
 from langgraph.graph import StateGraph, START, END
 
+from .analysis import analyze_mask
 from .critic import DEFAULT_CFG, critic_features, dice_bool, risk_score
 from .state import AgentState
 
-STRATEGIES = ["base", "tta", "clahe"]   # une par tentative (0, 1, 2)
+STRATEGIES = ["base", "tta", "clahe"]   # one per attempt (0, 1, 2); base == U-Net alone
 
 
 def _clahe_view(img: np.ndarray) -> np.ndarray:
@@ -49,7 +51,7 @@ def build_graph(segmenter, cfg: dict | None = None):
     def orchestrator(s: AgentState):
         k = s.get("attempt", 0)
         strategy = STRATEGIES[min(k, len(STRATEGIES) - 1)]
-        hist = s.get("history", []) + [f"[orchestrateur] tentative {k} -> stratégie '{strategy}'"]
+        hist = s.get("history", []) + [f"[orchestrator] attempt {k} -> strategy '{strategy}'"]
         return {"attempt": k, "strategy": strategy, "history": hist}
 
     def segment(s: AgentState):
@@ -68,8 +70,8 @@ def build_graph(segmenter, cfg: dict | None = None):
             decision = "retry"
         else:
             decision = "escalate"
-        msg = (f"[critic] tentative {k} : risque={risk:.3f} (inc={f['unc_ratio']:.2f}, "
-               f"flip={f['flip_dice']:.2f}, comp={f['n_components']}, aire={f['area_frac']:.3f}) -> {decision}")
+        msg = (f"[critic] attempt {k}: risk={risk:.3f} (unc_ratio={f['unc_ratio']:.2f}, "
+               f"flip={f['flip_dice']:.2f}, comp={f['n_components']}, area={f['area_frac']:.3f}) -> {decision}")
         att = s.get("attempts", []) + [{"attempt": k, "strategy": s["strategy"], "risk": risk,
                                         "features": f, "mask": s["mask"], "std": s.get("std")}]
         out = {"risk": risk, "decision": decision, "best": best, "attempts": att,
@@ -79,7 +81,7 @@ def build_graph(segmenter, cfg: dict | None = None):
         return out
 
     def human_review(s: AgentState):
-        return {"history": s["history"] + ["[humain] cas escaladé : validation manuelle requise"]}
+        return {"history": s["history"] + ["[human] escalated case: manual review required"]}
 
     def finalize(s: AgentState):
         b = s["best"]
@@ -89,9 +91,15 @@ def build_graph(segmenter, cfg: dict | None = None):
             status = "accepted" if b["attempt"] == 0 else "accepted_after_retry"
         return {"final_mask": b["mask"], "final_std": b.get("std"), "status": status, "risk": b["risk"]}
 
+    def analysis(s: AgentState):
+        m = analyze_mask(s["final_mask"], s.get("final_std"))
+        msg = (f"[analysis] area {m['area_pct']}% of image, {m['n_components']} component(s)"
+               + (f", region {m['grid_region']}" if not m["empty"] else ", empty mask"))
+        return {"measurements": m, "history": s["history"] + [msg]}
+
     g = StateGraph(AgentState)
     for name, fn in [("orchestrator", orchestrator), ("segment", segment), ("critic", critic),
-                     ("human_review", human_review), ("finalize", finalize)]:
+                     ("human_review", human_review), ("finalize", finalize), ("analysis", analysis)]:
         g.add_node(name, fn)
     g.add_edge(START, "orchestrator")
     g.add_edge("orchestrator", "segment")
@@ -99,7 +107,8 @@ def build_graph(segmenter, cfg: dict | None = None):
     g.add_conditional_edges("critic", lambda s: s["decision"],
                             {"accept": "finalize", "retry": "orchestrator", "escalate": "human_review"})
     g.add_edge("human_review", "finalize")
-    g.add_edge("finalize", END)
+    g.add_edge("finalize", "analysis")
+    g.add_edge("analysis", END)
     return g.compile()
 
 

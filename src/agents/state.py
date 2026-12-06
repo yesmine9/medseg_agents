@@ -18,4 +18,6 @@ class AgentState(TypedDict, total=False):
     history: list            # trace lisible de toutes les décisions
     final_mask: np.ndarray
     final_std: np.ndarray    # carte d'incertitude associée au masque final
+    measurements: dict       # analysis agent: area, diameter, bbox, region... (pixels / % only)
+    report: dict             # report agent: text, engine, validation result
     status: str              # accepted | accepted_after_retry | needs_human
