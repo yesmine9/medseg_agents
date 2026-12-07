@@ -1,0 +1,37 @@
+{
+  "n_images": 150,
+  "min_fragment_frac": 0.01,
+  "images_changed": 56,
+  "tiny_fragments_total": 138,
+  "tiny_px_total": 2423,
+  "raw": {
+    "dice": 0.8358721686277387,
+    "iou": 0.7462638537486057,
+    "hd95": 36.69174243633473
+  },
+  "clean": {
+    "dice": 0.835894926277179,
+    "iou": 0.746314789908734,
+    "hd95": 36.85835031590459
+  },
+  "delta_dice": 2.2757649440398966e-05,
+  "delta_dice_ci95": [
+    -0.000153812436225721,
+    0.00020363458521137237
+  ],
+  "delta_hd95": 0.16660787956986445,
+  "delta_hd95_ci95": [
+    -0.19633750029109193,
+    0.6055692169105565
+  ],
+  "changed_images_only": {
+    "n": 56,
+    "delta_dice": 6.0957989572497234e-05,
+    "delta_hd95": 0.4462711059907082
+  },
+  "helps": false,
+  "hurts": false,
+  "apply_in_pipeline": false,
+  "raw_reproduces_v1_val_dice": true,
+  "rule": "the clean-up is applied to the pipeline output only if, on the 150 validation images\n(attempt-0 masks of the frozen U-Net, paired bootstrap 2000, seed 42),\n  * the mean HD95 decreases with a 95% CI of the difference entirely below 0, or the mean Dice increases with a CI\n    entirely above 0,\n  * and neither Dice nor HD95 gets significantly worse (CI of the difference entirely on the wrong side).\nOtherwise it stays limited to the analysis agent (measurements and report)."
+}

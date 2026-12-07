@@ -9,21 +9,10 @@ import numpy as np
 from scipy.ndimage import binary_erosion, label
 from skimage.measure import regionprops
 
+from src.tools.postprocess import MIN_FRAGMENT_FRAC, fragment_stats
+
 ROWS = ("upper", "middle", "lower")
 COLS = ("left", "center", "right")
-MIN_FRAGMENT_FRAC = 0.01     # a component < 1% of the largest one is a tiny fragment
-
-
-def drop_tiny_fragments(mask: np.ndarray, min_frac: float = MIN_FRAGMENT_FRAC) -> tuple:
-    """-> (cleaned mask, n_predicted_components, n_tiny_fragments, tiny_fragments_px)."""
-    mask = np.asarray(mask, bool)
-    lab, n = label(mask)
-    if n == 0:
-        return mask, 0, 0, 0
-    sizes = np.bincount(lab.ravel())[1:]
-    tiny = sizes < min_frac * sizes.max()
-    keep = np.concatenate([[False], ~tiny])
-    return keep[lab], int(n), int(tiny.sum()), int(sizes[tiny].sum())
 
 
 def grid_region(cx: float, cy: float) -> str:
@@ -34,7 +23,7 @@ def grid_region(cx: float, cy: float) -> str:
 
 
 def analyze_mask(mask: np.ndarray, std: np.ndarray | None = None, min_fragment_frac: float = MIN_FRAGMENT_FRAC) -> dict:
-    mask, n_pred, n_tiny, tiny_px = drop_tiny_fragments(mask, min_fragment_frac)
+    mask, n_pred, n_tiny, tiny_px = fragment_stats(mask, min_fragment_frac)
     h, w = mask.shape
     lab, n = label(mask)
     out = {"image_size_px": [int(w), int(h)], "n_regions": int(n), "n_tiny_fragments": n_tiny,
