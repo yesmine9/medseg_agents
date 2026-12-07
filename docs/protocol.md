@@ -27,3 +27,20 @@ git commit and the md5 of the config and checkpoint). After that run the test fa
 `results/v1/{val,test}_per_image.csv` were exported by `scripts/freeze_v1.py` from the cache of the single test
 run (`reports/test_*`, written 2026-12-06 11:43 local time); the script checks that the cache reproduces
 `results/test_final.json` exactly before exporting.
+
+## v2: second segmenter and arbiter (criteria written 2026-12-07, before any v2 computation on test)
+Changing the segmentation model creates a new version, **v2**. The test split has already been used for v1 and
+v1.1 and its failures have been seen, so:
+
+1. Every v2 choice (encoder, architecture, hyper-parameters, number of epochs, critic signals, thresholds, zones,
+   re-segmentation rule) is made on train and validation only (cross-validation inside validation when needed),
+   never from test images.
+2. **A priori decision criterion.** v2 becomes the main result **only if, on validation, its mean Dice is higher and
+   its AURC is lower than v1, with bootstrap confidence intervals in support** (paired bootstrap, 2000 resamples,
+   seed 42: the 95% CI of the Dice difference v2 - v1 is entirely above 0 and the 95% CI of the AURC difference
+   v2 - v1 is entirely below 0). Otherwise v2 is shown as an additional row and **v1 remains the main result**.
+3. The frozen v2 configuration (models and checkpoints with SHA-256, signals, thresholds, zone rule) is shown to the
+   project owner and confirmed before any v2 computation on test. Then `scripts/eval_test.py --version v2
+   --confirm-final` runs once; results go to `results/v2/`. `results/v1/` and `results/v1_1/` are never
+   overwritten, and the script keeps its lock (no re-run without `--force`).
+4. The README shows v1, v1.1 and v2 with their dates, the data used and the order in which they were evaluated.
